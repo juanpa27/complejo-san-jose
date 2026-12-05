@@ -138,6 +138,8 @@ export function Header() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label={isMobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={isMobileMenuOpen}
               className={`lg:hidden p-2 rounded-lg transition-colors ${
                 isScrolled ? "text-white hover:bg-white/10" : "text-gray-700 hover:bg-gray-100"
               }`}

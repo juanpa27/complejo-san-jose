@@ -81,7 +81,7 @@ export function Hero() {
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
       {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-sky-300 via-sky-400 to-cyan-500" />
+      <div className="absolute inset-0 bg-gradient-to-b from-sky-800 via-sky-700 to-cyan-700" />
 
       {/* Main content */}
       <div className="relative z-10 container mx-auto px-4 text-center py-24 md:py-32 lg:py-40">
@@ -107,7 +107,7 @@ export function Hero() {
           style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
         >
           <span className="block">{content.site.name.split(" ")[0]}</span>
-          <span className="bg-gradient-to-r from-yellow-300 via-orange-400 to-orange-500 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-yellow-200 via-yellow-300 to-orange-300 bg-clip-text text-transparent">
             {hero.title}
           </span>
         </h1>
@@ -115,7 +115,7 @@ export function Hero() {
         {/* Subtitle */}
         <p
           ref={subtitleRef}
-          className="text-xl md:text-2xl lg:text-3xl text-white/90 mb-2 font-medium drop-shadow"
+          className="text-xl md:text-2xl lg:text-3xl text-white mb-2 font-medium drop-shadow"
         >
           {hero.subtitle}
         </p>
@@ -124,7 +124,7 @@ export function Hero() {
         </p>
 
         {/* Functional tagline */}
-        <p className="text-lg md:text-xl text-white/95 mb-12 font-medium drop-shadow">
+        <p className="text-lg md:text-xl text-white mb-12 font-medium drop-shadow">
           {hero.tagline}
         </p>
 
@@ -133,7 +133,7 @@ export function Hero() {
           {hero.features.map((feature) => (
             <span
               key={feature}
-              className="glass px-4 py-2 rounded-full text-white text-sm font-medium shadow-lg transition-all duration-300 hover:scale-110 hover:!bg-gradient-to-r hover:from-orange-500 hover:to-yellow-500 cursor-pointer"
+              className="glass px-4 py-2 rounded-full text-white text-sm font-medium shadow-lg transition-all duration-300 hover:scale-110 hover:!bg-gradient-to-r hover:from-orange-400 hover:to-yellow-400 hover:!text-gray-900 cursor-pointer"
             >
               {feature}
             </span>
@@ -145,7 +145,7 @@ export function Hero() {
           <Button
             asChild
             size="lg"
-            className="bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white font-bold text-lg px-8 py-6 shadow-xl shadow-orange-500/40 hover:shadow-orange-500/60 transition-all duration-300 hover:scale-105 rounded-full"
+            className="bg-gradient-to-r from-orange-400 to-yellow-400 hover:from-orange-300 hover:to-yellow-300 text-gray-900 hover:text-gray-900 font-bold text-lg px-8 py-6 shadow-xl shadow-orange-500/40 hover:shadow-orange-500/60 transition-all duration-300 hover:scale-105 rounded-full"
           >
             <a
               href={getWhatsAppLink(content.whatsappMessages.reserva)}

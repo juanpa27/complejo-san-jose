@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import * as Accordion from "@radix-ui/react-accordion";
 import { ChevronDown, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getContent, getWhatsAppLink } from "@/lib/content";
@@ -14,7 +15,6 @@ export function FAQ() {
   const { faq: faqContent } = content.content;
   const faqs = content.faq;
   const sectionRef = useRef<HTMLElement>(null);
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -36,10 +36,6 @@ export function FAQ() {
 
     return () => ctx.revert();
   }, []);
-
-  const toggleFaq = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
 
   return (
     <section
@@ -65,38 +61,34 @@ export function FAQ() {
           </div>
 
           {/* FAQ items */}
-          <div className="space-y-4 mb-12">
+          <Accordion.Root
+            type="single"
+            collapsible
+            defaultValue="faq-0"
+            className="space-y-4 mb-12"
+          >
             {faqs.map((faq, index) => (
-              <div key={index} className="faq-item">
-                <button
-                  onClick={() => toggleFaq(index)}
-                  className={`w-full text-left p-6 rounded-xl transition-all duration-300 ${
-                    openIndex === index
-                      ? "bg-gradient-to-r from-cyan-500 to-cyan-600 text-white shadow-lg shadow-cyan-500/30"
-                      : "bg-white hover:bg-gray-50 shadow-sm hover:shadow-md"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-4">
-                    <h3 className="font-semibold text-lg">{faq.question}</h3>
+              <Accordion.Item
+                key={faq.question}
+                value={`faq-${index}`}
+                className="faq-item group rounded-xl bg-white shadow-sm transition-colors data-[state=closed]:hover:bg-gray-50 data-[state=open]:bg-cyan-700 data-[state=open]:text-white data-[state=open]:shadow-lg"
+              >
+                <Accordion.Header>
+                  <Accordion.Trigger className="flex w-full items-center justify-between gap-4 rounded-xl p-6 text-left text-lg font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700">
+                    {faq.question}
                     <ChevronDown
-                      className={`w-5 h-5 flex-shrink-0 transition-transform duration-300 ${
-                        openIndex === index ? "rotate-180" : ""
-                      }`}
+                      aria-hidden="true"
+                      className="w-5 h-5 shrink-0 transition-transform duration-300 group-data-[state=open]:rotate-180"
                     />
-                  </div>
-                  <div
-                    className={`overflow-hidden transition-all duration-300 ${
-                      openIndex === index ? "max-h-40 mt-4" : "max-h-0"
-                    }`}
-                  >
-                    <p className={`${openIndex === index ? "text-white/95" : "text-gray-600"}`}>
-                      {faq.answer}
-                    </p>
-                  </div>
-                </button>
-              </div>
+                  </Accordion.Trigger>
+                </Accordion.Header>
+                {/* forceMount: las respuestas quedan en el HTML para SEO */}
+                <Accordion.Content forceMount className="px-6 pb-6 data-[state=closed]:hidden">
+                  <p>{faq.answer}</p>
+                </Accordion.Content>
+              </Accordion.Item>
             ))}
-          </div>
+          </Accordion.Root>
 
           {/* CTA */}
           <div className="text-center bg-gradient-to-br from-cyan-50 to-orange-50 p-8 rounded-2xl">
