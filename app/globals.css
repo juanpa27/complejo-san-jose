@@ -134,31 +134,6 @@
   }
 }
 
-/* Water wave animation */
-@keyframes wave {
-  0% {
-    transform: translateX(0) translateZ(0) scaleY(1);
-  }
-  50% {
-    transform: translateX(-25%) translateZ(0) scaleY(0.55);
-  }
-  100% {
-    transform: translateX(-50%) translateZ(0) scaleY(1);
-  }
-}
-
-@keyframes wave-reverse {
-  0% {
-    transform: translateX(-50%) translateZ(0) scaleY(1);
-  }
-  50% {
-    transform: translateX(-25%) translateZ(0) scaleY(0.65);
-  }
-  100% {
-    transform: translateX(0) translateZ(0) scaleY(1);
-  }
-}
-
 @keyframes float {
   0%,
   100% {
@@ -187,14 +162,6 @@
     transform: scale(1.5);
     opacity: 0;
   }
-}
-
-.animate-wave {
-  animation: wave 8s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
-}
-
-.animate-wave-reverse {
-  animation: wave-reverse 10s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
 }
 
 .animate-float {

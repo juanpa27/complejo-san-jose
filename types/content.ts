@@ -113,9 +113,7 @@ export interface HeroContent {
   image: string;
   imageAlt: string;
   subtitle: string;
-  location: string;
   tagline: string;
-  features: string[];
   ctaPrimary: string;
   ctaSecondary: string;
 }

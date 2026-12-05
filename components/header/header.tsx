@@ -21,10 +21,20 @@ export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  const [activeHref, setActiveHref] = useState("#inicio");
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+
+      // Scrollspy: la última sección que ya pasó debajo del header
+      const current = navLinks.findLast(({ href }) => {
+        const section = document.querySelector(href);
+        return section && section.getBoundingClientRect().top <= 150;
+      });
+      setActiveHref(current?.href ?? "#inicio");
     };
+    handleScroll(); // estado correcto al entrar con #ancla o recargar a mitad de página
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -84,12 +94,12 @@ export function Header() {
                   className="object-contain"
                 />
               </div>
-              <div className="hidden sm:block">
-                <h1
-                  className={`font-bold text-xl leading-tight transition-colors ${isScrolled ? "text-white" : "text-cyan-700"}`}
+              <div>
+                <span
+                  className={`block font-bold text-xl leading-tight transition-colors ${isScrolled ? "text-white" : "text-cyan-700"}`}
                 >
                   San José
-                </h1>
+                </span>
                 <p
                   className={`text-xs uppercase tracking-widest transition-colors ${isScrolled ? "text-cyan-200" : "text-orange-500"}`}
                 >
@@ -104,7 +114,8 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:scale-110 ${
+                  aria-current={activeHref === link.href ? "location" : undefined}
+                  className={`aria-[current]:bg-cyan-900 aria-[current]:text-white px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:scale-110 ${
                     isScrolled
                       ? "text-white hover:text-white hover:bg-cyan-900"
                       : "text-gray-700 hover:text-white hover:bg-cyan-900"
@@ -163,7 +174,8 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`block px-4 py-3 rounded-lg font-medium transition-colors ${
+                aria-current={activeHref === link.href ? "location" : undefined}
+                className={`aria-[current]:bg-cyan-900 aria-[current]:text-white block px-4 py-3 rounded-lg font-medium transition-colors ${
                   isScrolled
                     ? "text-white hover:bg-white/10"
                     : "text-gray-700 hover:bg-cyan-50 hover:text-cyan-600"

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { ChevronDown, Waves } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getContent, getWhatsAppLink } from "@/lib/content";
 import gsap from "gsap";
@@ -14,7 +13,6 @@ export function Hero() {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
-  const logoRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -24,19 +22,7 @@ export function Hero() {
         // Initial animation timeline
         const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-        // Logo animation
-        tl.fromTo(
-          logoRef.current,
-          { scale: 0, opacity: 0, rotation: -180 },
-          { scale: 1, opacity: 1, rotation: 0, duration: 1 },
-          0
-        )
-          .fromTo(
-            titleRef.current,
-            { y: 50, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.8 },
-            "-=0.3"
-          )
+        tl.fromTo(titleRef.current, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 })
           .fromTo(
             subtitleRef.current,
             { y: 30, opacity: 0 },
@@ -64,7 +50,7 @@ export function Hero() {
     <section
       id="inicio"
       ref={heroRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-[88svh] flex items-center justify-center overflow-hidden"
     >
       {/* Foto de fondo */}
       <Image
@@ -81,21 +67,6 @@ export function Hero() {
 
       {/* Main content */}
       <div className="relative z-10 container mx-auto px-4 text-center py-24 md:py-32 lg:py-40">
-        {/* Logo */}
-        <div ref={logoRef} className="mb-10">
-          <div className="relative w-44 h-44 lg:w-48 lg:h-48 mx-auto">
-            <div className="absolute inset-0 bg-white rounded-full shadow-2xl shadow-cyan-500/30" />
-            <Image
-              src="/images/logo.webp"
-              alt={`${content.site.name} - Logo`}
-              fill
-              sizes="(max-width: 1024px) 176px, 192px"
-              className="object-contain p-2"
-              priority
-            />
-          </div>
-        </div>
-
         {/* Title */}
         <h1
           ref={titleRef}
@@ -111,33 +82,13 @@ export function Hero() {
         {/* Subtitle */}
         <p
           ref={subtitleRef}
-          className="text-xl md:text-2xl lg:text-3xl text-white mb-2 font-medium drop-shadow"
+          className="text-xl md:text-2xl lg:text-3xl text-white mb-8 font-medium text-balance drop-shadow"
         >
           {hero.subtitle}
         </p>
-        <p className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4 drop-shadow-lg">
-          {hero.location}
-        </p>
-
-        {/* Functional tagline */}
-        <p className="text-lg md:text-xl text-white mb-12 font-medium drop-shadow">
-          {hero.tagline}
-        </p>
-
-        {/* Features badges */}
-        <div className="flex flex-wrap justify-center gap-3 mb-10">
-          {hero.features.map((feature) => (
-            <span
-              key={feature}
-              className="glass px-4 py-2 rounded-full text-white text-sm font-medium shadow-lg transition-all duration-300 hover:scale-110 hover:!bg-gradient-to-r hover:from-orange-400 hover:to-yellow-400 hover:!text-gray-900 cursor-pointer"
-            >
-              {feature}
-            </span>
-          ))}
-        </div>
 
         {/* CTA Buttons */}
-        <div ref={ctaRef} className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div ref={ctaRef} className="flex flex-col sm:flex-row items-center gap-4 justify-center">
           <Button
             asChild
             size="lg"
@@ -155,61 +106,26 @@ export function Hero() {
               {hero.ctaPrimary}
             </a>
           </Button>
-          <Button
-            variant="outline"
-            size="lg"
+          <button
+            type="button"
             onClick={scrollToServices}
-            className="glass text-white border-white/30 hover:bg-white/20 hover:text-white font-semibold text-xl px-8 py-6 rounded-full transition-all duration-300 hover:scale-105 bg-transparent cursor-pointer"
+            className="py-3 px-4 text-white font-semibold underline underline-offset-4 cursor-pointer"
           >
             {hero.ctaSecondary}
-          </Button>
+          </button>
         </div>
+
       </div>
 
-      {/* Water waves at bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-40 overflow-hidden">
-        {/* Wave 1 */}
-        <div className="absolute bottom-0 left-0 w-[200%] h-32 animate-wave">
-          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="w-full h-full">
-            <path
-              d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
-              fill="rgba(14, 165, 233, 0.5)"
-            />
-          </svg>
-        </div>
-
-        {/* Wave 2 */}
-        <div className="absolute bottom-0 left-0 w-[200%] h-28 animate-wave-reverse">
-          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="w-full h-full">
-            <path
-              d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z"
-              fill="rgba(6, 182, 212, 0.7)"
-            />
-          </svg>
-        </div>
-
-        {/* Wave 3 - Front */}
-        <div className="absolute bottom-0 left-0 w-full h-24">
-          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="w-full h-full">
-            <path
-              d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z"
-              fill="#0891b2"
-            />
-          </svg>
-        </div>
-      </div>
-
-      {/* Scroll indicator - oculto en mobile para evitar solapamiento */}
-      <button
-        onClick={scrollToServices}
-        className="hidden md:block absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-white animate-bounce cursor-pointer"
-        aria-label="Scroll down"
+      {/* Transición a Servicios: una sola curva quieta, del mismo color que la sección */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 80"
+        preserveAspectRatio="none"
+        className="absolute -bottom-px left-0 w-full h-10 md:h-20 fill-cyan-600"
       >
-        <div className="flex flex-col items-center gap-2">
-          <Waves className="w-6 h-6" />
-          <ChevronDown className="w-8 h-8" />
-        </div>
-      </button>
+        <path d="M0,48 C240,80 480,80 720,52 C960,24 1200,0 1440,24 L1440,80 L0,80 Z" />
+      </svg>
     </section>
   );
 }

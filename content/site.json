@@ -266,11 +266,9 @@
       "title": "San José",
       "image": "/images/hero/piscina-hero.webp",
       "imageAlt": "Vista aérea de la piscina del Complejo San José en Caaguazú",
-      "subtitle": "Tu destino recreativo y deportivo en",
-      "location": "Caaguazú, Paraguay",
+      "subtitle": "Pádel, piscina y pesca en Caaguazú",
       "tagline": "Deportes, piscina y recreación en un solo lugar",
-      "features": ["Pádel Indoor", "Piscina", "Fútbol", "Pesque y Pague", "Quinchos"],
-      "ctaPrimary": "Reservar ahora",
+      "ctaPrimary": "Reservar por WhatsApp",
       "ctaSecondary": "Ver Servicios"
     },
     "services": {
