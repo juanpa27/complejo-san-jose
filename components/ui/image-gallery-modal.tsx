@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
@@ -61,6 +61,16 @@ function GalleryViewer({ images, serviceTitle }: { images: string[]; serviceTitl
   const step = (delta: number) =>
     setCurrentIndex((prev) => (prev + delta + images.length) % images.length);
 
+  // En window: al tocar la foto el foco pasa al diálogo, fuera de este componente
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const delta = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+      if (delta) setCurrentIndex((prev) => (prev + delta + images.length) % images.length);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [images.length]);
+
   const handlePointerUp = (event: React.PointerEvent) => {
     const start = swipeStart.current;
     swipeStart.current = null;
@@ -72,13 +82,7 @@ function GalleryViewer({ images, serviceTitle }: { images: string[]; serviceTitl
   };
 
   return (
-    <div
-      className="flex flex-1 min-h-0 flex-col"
-      onKeyDown={(event) => {
-        if (event.key === "ArrowLeft") step(-1);
-        if (event.key === "ArrowRight") step(1);
-      }}
-    >
+    <div className="flex flex-1 min-h-0 flex-col">
       <div
         aria-live="polite"
         className="self-start m-4 px-4 py-2 bg-white/10 rounded-full text-white text-sm"
