@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { MapPin, Phone, Navigation, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getContent } from "@/lib/content";
+import { getContent, getWhatsAppLink } from "@/lib/content";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -108,7 +108,7 @@ export function Location() {
                 className="border-cyan-300 text-cyan-700 hover:bg-cyan-50 bg-transparent"
               >
                 <a
-                  href={`https://wa.me/${content.site.whatsapp}?text=Hola,%20necesito%20indicaciones%20para%20llegar`}
+                  href={getWhatsAppLink(content.whatsappMessages.indicaciones)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2"

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getContent } from "@/lib/content";
+import { getContent, getWhatsAppLink } from "@/lib/content";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -110,7 +110,7 @@ export function FAQ() {
               className="bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white font-semibold shadow-lg shadow-orange-500/30"
             >
               <a
-                href={`https://wa.me/${content.site.whatsapp}?text=Hola,%20tengo%20una%20consulta`}
+                href={getWhatsAppLink(content.whatsappMessages.consulta)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2"

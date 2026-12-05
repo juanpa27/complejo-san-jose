@@ -17,14 +17,14 @@ export function Hours() {
   const schedule = [
     {
       icon: Clock,
-      label: "Lunes a Viernes",
-      time: hours.weekdays,
+      label: hours.weekdays.label,
+      time: hours.weekdays.time,
       highlight: false,
     },
     {
       icon: Calendar,
-      label: "Sábados y Domingos",
-      time: hours.weekend,
+      label: hours.weekend.label,
+      time: hours.weekend.time,
       highlight: true,
     },
     {

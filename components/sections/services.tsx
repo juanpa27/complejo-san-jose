@@ -20,7 +20,7 @@ import {
 import { IconType } from "react-icons";
 import { Button } from "@/components/ui/button";
 import { ImageGalleryModal } from "@/components/ui/image-gallery-modal";
-import { getContent } from "@/lib/content";
+import { getContent, getWhatsAppLink } from "@/lib/content";
 import type { Service } from "@/types/content";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -69,12 +69,11 @@ const servicesUIConfig: Record<string, ServiceUIConfig> = {
 
 type ServiceCardProps = {
   service: Service;
-  whatsapp: string;
   cardRef: (el: HTMLDivElement | null) => void;
   onOpenGallery: (service: Service) => void;
 };
 
-function ServiceCard({ service, whatsapp, cardRef, onOpenGallery }: ServiceCardProps) {
+function ServiceCard({ service, cardRef, onOpenGallery }: ServiceCardProps) {
   const uiConfig = servicesUIConfig[service.slug] || servicesUIConfig.piscina; // Fallback
   const [isExpanded, setIsExpanded] = useState(false);
   const hasGallery = service.gallery.length > 0;
@@ -173,7 +172,7 @@ function ServiceCard({ service, whatsapp, cardRef, onOpenGallery }: ServiceCardP
           className={`w-full rounded-full bg-linear-to-r ${uiConfig.gradient} hover:opacity-90 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300`}
         >
           <a
-            href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(service.ctaMessage)}`}
+            href={getWhatsAppLink(service.ctaMessage)}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2"
@@ -284,7 +283,6 @@ export function Services() {
             <ServiceCard
               key={service.slug}
               service={service}
-              whatsapp={content.site.whatsapp}
               cardRef={(el) => {
                 if (el) cardsRef.current[index] = el;
               }}

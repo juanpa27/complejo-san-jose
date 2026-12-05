@@ -2,6 +2,8 @@
 export interface SiteConfig {
   site: SiteInfo;
   hours: Hours;
+  whatsappMessages: WhatsAppMessages;
+  poolPrices: PoolPrices;
   benefits: string[];
   services: Service[];
   promos: Promo[];
@@ -15,6 +17,7 @@ export interface SiteInfo {
   url: string;
   city: string;
   phone: string;
+  phoneDisplay: string;
   whatsapp: string;
   email: string;
   mapsUrl: string;
@@ -31,9 +34,33 @@ export interface SiteInfo {
 }
 
 export interface Hours {
-  weekdays: string;
-  weekend: string;
+  weekdays: Schedule;
+  weekend: Schedule;
   special?: string;
+}
+
+export interface Schedule {
+  label: string;
+  time: string;
+}
+
+export interface WhatsAppMessages {
+  default: string;
+  reserva: string;
+  consulta: string;
+  indicaciones: string;
+  piscina: string;
+}
+
+export interface PoolPrices {
+  badge: string;
+  title: string;
+  tiers: {
+    label: string;
+    items: { label: string; price: string }[];
+  }[];
+  cta: string;
+  footnote: string;
 }
 
 export interface Service {

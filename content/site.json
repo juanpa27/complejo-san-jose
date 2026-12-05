@@ -4,6 +4,7 @@
     "url": "https://complejosanjose.com.py",
     "city": "Caaguazú",
     "phone": "0987157138",
+    "phoneDisplay": "0987 157 138",
     "whatsapp": "595987157138",
     "email": "info@complejosanjose.com.py",
     "mapsUrl": "https://www.google.com/maps?q=GXJX+GJ3+Complejo+San+Jos%C3%A9,+Unnamed+Road,+Caaguaz%C3%BA",
@@ -19,9 +20,38 @@
     }
   },
   "hours": {
-    "weekdays": "Lunes a Viernes: 9:00 AM - 10:00 PM",
-    "weekend": "Sábados y Domingos: 8:00 AM - 11:00 PM",
+    "weekdays": { "label": "Lunes a Viernes", "time": "09:00 - 22:00" },
+    "weekend": { "label": "Sábados y Domingos", "time": "08:00 - 23:00" },
     "special": "Horarios especiales en feriados - consultar"
+  },
+  "whatsappMessages": {
+    "default": "Hola, quiero hacer una consulta",
+    "reserva": "Hola, quiero hacer una reserva",
+    "consulta": "Hola, tengo una consulta",
+    "indicaciones": "Hola, necesito indicaciones para llegar",
+    "piscina": "Hola, quiero consultar sobre la entrada a la piscina"
+  },
+  "poolPrices": {
+    "badge": "Precios Entrada Piscina",
+    "title": "¡Disfrutá del Verano!",
+    "tiers": [
+      {
+        "label": "Entre semana",
+        "items": [
+          { "label": "Niños (4 a 12 años)", "price": "25.000 Gs" },
+          { "label": "Adultos", "price": "50.000 Gs" }
+        ]
+      },
+      {
+        "label": "Fin de semana",
+        "items": [
+          { "label": "Niños (4 a 12 años)", "price": "30.000 Gs" },
+          { "label": "Adultos", "price": "60.000 Gs" }
+        ]
+      }
+    ],
+    "cta": "Reservar Ahora",
+    "footnote": "¡Te esperamos en Complejo San José!"
   },
   "benefits": [
     "Instalaciones modernas y bien mantenidas",

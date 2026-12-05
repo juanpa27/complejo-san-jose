@@ -37,8 +37,7 @@ export function getFeaturedServices() {
  */
 export function getWhatsAppLink(message?: string): string {
   const config = getSiteConfig();
-  const defaultMessage = `Hola ${config.site.name}, quiero hacer una consulta`;
-  const encodedMessage = encodeURIComponent(message || defaultMessage);
+  const encodedMessage = encodeURIComponent(message || config.whatsappMessages.default);
   return `https://wa.me/${config.site.whatsapp}?text=${encodedMessage}`;
 }
 

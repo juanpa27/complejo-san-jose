@@ -3,12 +3,15 @@
 import { useEffect, useRef } from "react";
 import { Sparkles, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { getContent, getWhatsAppLink } from "@/lib/content";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function PromoBanner() {
+  const content = getContent();
+  const { poolPrices } = content;
   const bannerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -55,49 +58,38 @@ export function PromoBanner() {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-white text-sm font-medium mb-6">
             <Sparkles className="w-4 h-4" />
-            Precios Entrada Piscina
+            {poolPrices.badge}
           </div>
 
           {/* Title */}
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-8 text-balance drop-shadow-lg">
-            ¡Disfrutá del Verano!
+            {poolPrices.title}
           </h2>
 
           {/* Price Cards */}
           <div className="grid md:grid-cols-2 gap-6 mb-8 max-w-3xl mx-auto">
-            {/* Entre Semana */}
-            <div className="bg-white/95 backdrop-blur rounded-2xl p-6 shadow-xl">
-              <div className="inline-block bg-yellow-400 text-yellow-900 font-bold text-sm px-4 py-1 rounded-full mb-4">
-                Entre semana
-              </div>
-              <div className="space-y-3">
-                <div className="border-b border-gray-200 pb-3">
-                  <p className="text-gray-700 font-medium mb-1">Niños (4 a 12 años)</p>
-                  <p className="text-3xl font-extrabold text-blue-600">25.000 Gs</p>
+            {poolPrices.tiers.map((tier, tierIndex) => (
+              <div key={tier.label} className="bg-white/95 backdrop-blur rounded-2xl p-6 shadow-xl">
+                <div
+                  className={`inline-block font-bold text-sm px-4 py-1 rounded-full mb-4 ${
+                    tierIndex === 0 ? "bg-yellow-400 text-yellow-900" : "bg-blue-500 text-white"
+                  }`}
+                >
+                  {tier.label}
                 </div>
-                <div>
-                  <p className="text-gray-700 font-medium mb-1">Adultos</p>
-                  <p className="text-3xl font-extrabold text-blue-600">50.000 Gs</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Fin de Semana */}
-            <div className="bg-white/95 backdrop-blur rounded-2xl p-6 shadow-xl">
-              <div className="inline-block bg-blue-500 text-white font-bold text-sm px-4 py-1 rounded-full mb-4">
-                Fin de semana
-              </div>
-              <div className="space-y-3">
-                <div className="border-b border-gray-200 pb-3">
-                  <p className="text-gray-700 font-medium mb-1">Niños (4 a 12 años)</p>
-                  <p className="text-3xl font-extrabold text-blue-600">30.000 Gs</p>
-                </div>
-                <div>
-                  <p className="text-gray-700 font-medium mb-1">Adultos</p>
-                  <p className="text-3xl font-extrabold text-blue-600">60.000 Gs</p>
+                <div className="space-y-3">
+                  {tier.items.map((item) => (
+                    <div
+                      key={item.label}
+                      className="border-b border-gray-200 pb-3 last:border-0 last:pb-0"
+                    >
+                      <p className="text-gray-700 font-medium mb-1">{item.label}</p>
+                      <p className="text-3xl font-extrabold text-blue-600">{item.price}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
-            </div>
+            ))}
           </div>
 
           {/* CTA */}
@@ -108,20 +100,22 @@ export function PromoBanner() {
               className="bg-white text-blue-600 hover:bg-gray-100 font-bold text-lg px-8 py-6 rounded-full shadow-xl hover:shadow-2xl transition-all hover:scale-105"
             >
               <a
-                href="https://wa.me/595987157138?text=Hola,%20quiero%20consultar%20sobre%20la%20entrada%20a%20la%20piscina"
+                href={getWhatsAppLink(content.whatsappMessages.piscina)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2"
               >
-                Reservar Ahora
+                {poolPrices.cta}
                 <ArrowRight className="w-5 h-5" />
               </a>
             </Button>
           </div>
 
           {/* Contact info */}
-          <p className="text-lg text-white font-medium mb-2">Más info: (0987) 157 138</p>
-          <p className="text-sm text-white/80">¡Te esperamos en Complejo San José!</p>
+          <p className="text-lg text-white font-medium mb-2">
+            Más info: {content.site.phoneDisplay}
+          </p>
+          <p className="text-sm text-white/80">{poolPrices.footnote}</p>
         </div>
       </div>
     </section>

@@ -60,6 +60,9 @@ export function generateSEOMetadata(overrides?: Partial<Metadata>): Metadata {
   return metadata;
 }
 
+/** "09:00 - 22:00" -> "09:00-22:00" (formato schema.org) */
+const toRange = (time: string) => time.replace(/\s/g, "");
+
 /**
  * Genera el JSON-LD schema para LocalBusiness
  */
@@ -90,7 +93,7 @@ export function generateLocalBusinessSchema() {
       longitude: site.geo.longitude,
     },
     hasMap: site.mapsUrl,
-    openingHours: [hours.weekdays, hours.weekend],
+    openingHours: [`Mo-Fr ${toRange(hours.weekdays.time)}`, `Sa-Su ${toRange(hours.weekend.time)}`],
     priceRange: "$$",
     sameAs: Object.values(site.social).filter(Boolean),
   };

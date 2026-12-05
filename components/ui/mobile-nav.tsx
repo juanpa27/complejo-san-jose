@@ -1,5 +1,6 @@
 "use client";
 
+import { getContent, getWhatsAppLink } from "@/lib/content";
 import { useEffect, useState } from "react";
 import { Home, Grid3x3, Clock, MapPin } from "lucide-react";
 
@@ -11,6 +12,7 @@ const navItems = [
 ];
 
 export function MobileNav() {
+  const content = getContent();
   const [isVisible, setIsVisible] = useState(false);
   const [activeSection, setActiveSection] = useState("inicio");
 
@@ -87,7 +89,7 @@ export function MobileNav() {
 
           {/* WhatsApp CTA */}
           <a
-            href="https://wa.me/595987157138?text=Hola,%20quiero%20hacer%20una%20reserva"
+            href={getWhatsAppLink(content.whatsappMessages.reserva)}
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-lg bg-green-600 text-white active:bg-green-700 transition-all duration-200 min-w-0 flex-1"

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone, Clock, Facebook, Instagram } from "lucide-react";
-import { getContent } from "@/lib/content";
+import { getContent, getWhatsAppLink } from "@/lib/content";
 
 const quickLinks = [
   { href: "#inicio", label: "Inicio" },
@@ -116,13 +116,17 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" />
-                <span className="text-gray-400">{content.site.phone}</span>
+                <span className="text-gray-400">{content.site.phoneDisplay}</span>
               </li>
               <li className="flex items-start gap-3">
                 <Clock className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" />
                 <div className="text-gray-400">
-                  <p>{content.hours.weekdays}</p>
-                  <p>{content.hours.weekend}</p>
+                  <p>
+                    {content.hours.weekdays.label}: {content.hours.weekdays.time}
+                  </p>
+                  <p>
+                    {content.hours.weekend.label}: {content.hours.weekend.time}
+                  </p>
                 </div>
               </li>
             </ul>
@@ -136,7 +140,7 @@ export function Footer() {
               &copy; 2026 {content.site.name}. Todos los derechos reservados.
             </p>
             <a
-              href={`https://wa.me/${content.site.whatsapp}?text=Hola,%20quiero%20hacer%20una%20reserva`}
+              href={getWhatsAppLink(content.whatsappMessages.reserva)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold px-6 py-3 rounded-full transition-all hover:scale-105 shadow-lg shadow-green-500/30"

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { ChevronDown, Waves } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getContent } from "@/lib/content";
+import { getContent, getWhatsAppLink } from "@/lib/content";
 import gsap from "gsap";
 
 export function Hero() {
@@ -148,7 +148,7 @@ export function Hero() {
             className="bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white font-bold text-lg px-8 py-6 shadow-xl shadow-orange-500/40 hover:shadow-orange-500/60 transition-all duration-300 hover:scale-105 rounded-full"
           >
             <a
-              href={`https://wa.me/${content.site.whatsapp}?text=Hola,%20quiero%20hacer%20una%20reserva`}
+              href={getWhatsAppLink(content.whatsappMessages.reserva)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3"

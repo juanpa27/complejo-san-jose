@@ -1,5 +1,6 @@
 "use client";
 
+import { getContent, getWhatsAppLink } from "@/lib/content";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,6 +17,7 @@ const navLinks = [
 ];
 
 export function Header() {
+  const content = getContent();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -35,16 +37,19 @@ export function Header() {
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2">
               <Phone className="w-4 h-4" />
-              <span>0987 157 138</span>
+              <span>{content.site.phoneDisplay}</span>
             </div>
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4" />
-              <span>Caaguazú, Paraguay</span>
+              <span>{content.site.address}</span>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4" />
-            <span>Lun - Vie: 6:00 - 23:00 | Sáb - Dom: 7:00 - 23:00</span>
+            <span>
+              {content.hours.weekdays.label}: {content.hours.weekdays.time} |{" "}
+              {content.hours.weekend.label}: {content.hours.weekend.time}
+            </span>
           </div>
         </div>
       </div>
@@ -117,7 +122,7 @@ export function Header() {
                 className="bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white font-semibold px-6 shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-all duration-300 hover:scale-105"
               >
                 <a
-                  href="https://wa.me/595987157138?text=Hola,%20quiero%20hacer%20una%20reserva"
+                  href={getWhatsAppLink(content.whatsappMessages.reserva)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2"
@@ -166,7 +171,7 @@ export function Header() {
               </Link>
             ))}
             <a
-              href="https://wa.me/595987157138?text=Hola,%20quiero%20hacer%20una%20reserva"
+              href={getWhatsAppLink(content.whatsappMessages.reserva)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 mt-4 bg-gradient-to-r from-orange-500 to-yellow-500 text-white font-semibold py-3 px-6 rounded-lg"

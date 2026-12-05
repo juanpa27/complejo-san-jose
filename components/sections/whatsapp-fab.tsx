@@ -1,5 +1,6 @@
 "use client";
 
+import { getContent, getWhatsAppLink } from "@/lib/content";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -7,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 export function WhatsAppFAB() {
+  const content = getContent();
   const fabRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -44,13 +46,10 @@ export function WhatsAppFAB() {
   }, []);
 
   return (
-    <div
-      ref={fabRef}
-      className="hidden md:block fixed bottom-6 right-6 z-50"
-    >
+    <div ref={fabRef} className="hidden md:block fixed bottom-6 right-6 z-50">
       {/* FAB Button */}
       <a
-        href="https://wa.me/595987157138?text=Hola,%20quiero%20hacer%20una%20reserva"
+        href={getWhatsAppLink(content.whatsappMessages.reserva)}
         target="_blank"
         rel="noopener noreferrer"
         className="group flex items-center justify-center w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-full shadow-xl shadow-green-500/40 hover:shadow-green-500/60 transition-all hover:scale-110"
