@@ -17,24 +17,29 @@ export function FAQ() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".faq-item",
-        { y: 30, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.5,
-          stagger: 0.1,
-          scrollTrigger: {
-            trigger: ".faq-item",
-            start: "top 85%",
-          },
-        }
-      );
-    }, sectionRef);
+    const mm = gsap.matchMedia();
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        gsap.fromTo(
+          ".faq-item",
+          { y: 30, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            stagger: 0.1,
+            scrollTrigger: {
+              trigger: ".faq-item",
+              start: "top 85%",
+            },
+          }
+        );
+      },
+      sectionRef
+    );
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (

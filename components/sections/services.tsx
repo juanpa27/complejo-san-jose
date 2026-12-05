@@ -81,7 +81,7 @@ function ServiceCard({ service, cardRef, onOpenGallery }: ServiceCardProps) {
   return (
     <div
       ref={cardRef}
-      className={`group relative bg-white rounded-3xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 ${
+      className={`group relative bg-white rounded-3xl overflow-hidden shadow-xl transition-[box-shadow,translate] duration-300 hover:shadow-2xl hover:-translate-y-1 ${
         service.featured ? "ring-2 ring-yellow-400 ring-offset-2 ring-offset-cyan-600" : ""
       }`}
     >
@@ -207,43 +207,48 @@ export function Services() {
   });
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Animate section title
-      gsap.fromTo(
-        ".services-title",
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          scrollTrigger: {
-            trigger: ".services-title",
-            start: "top 80%",
-          },
-        }
-      );
-
-      // Animate cards with stagger
-      cardsRef.current.forEach((card, index) => {
+    const mm = gsap.matchMedia();
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        // Animate section title
         gsap.fromTo(
-          card,
-          { y: 60, opacity: 0, scale: 0.9 },
+          ".services-title",
+          { y: 50, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            scale: 1,
-            duration: 0.6,
-            delay: index * 0.1,
+            duration: 0.8,
             scrollTrigger: {
-              trigger: card,
-              start: "top 85%",
+              trigger: ".services-title",
+              start: "top 80%",
             },
           }
         );
-      });
-    }, sectionRef);
 
-    return () => ctx.revert();
+        // Animate cards with stagger
+        cardsRef.current.forEach((card, index) => {
+          gsap.fromTo(
+            card,
+            { y: 60, opacity: 0, scale: 0.9 },
+            {
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.6,
+              delay: index * 0.1,
+              scrollTrigger: {
+                trigger: card,
+                start: "top 85%",
+              },
+            }
+          );
+        });
+      },
+      sectionRef
+    );
+
+    return () => mm.revert();
   }, []);
 
   return (

@@ -27,7 +27,7 @@ export default function RootLayout({
   const schema = generateLocalBusinessSchema();
 
   return (
-    <html lang="es" className="scroll-smooth">
+    <html lang="es">
       <head>
         <meta charSet="utf-8" />
         {/* Favicon */}

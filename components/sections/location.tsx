@@ -15,37 +15,42 @@ export function Location() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".location-content",
-        { x: -50, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.8,
-          scrollTrigger: {
-            trigger: ".location-content",
-            start: "top 80%",
-          },
-        }
-      );
+    const mm = gsap.matchMedia();
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        gsap.fromTo(
+          ".location-content",
+          { x: -50, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.8,
+            scrollTrigger: {
+              trigger: ".location-content",
+              start: "top 80%",
+            },
+          }
+        );
 
-      gsap.fromTo(
-        ".location-map",
-        { x: 50, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.8,
-          scrollTrigger: {
-            trigger: ".location-map",
-            start: "top 80%",
-          },
-        }
-      );
-    }, sectionRef);
+        gsap.fromTo(
+          ".location-map",
+          { x: 50, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.8,
+            scrollTrigger: {
+              trigger: ".location-map",
+              start: "top 80%",
+            },
+          }
+        );
+      },
+      sectionRef
+    );
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (

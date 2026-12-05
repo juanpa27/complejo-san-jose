@@ -19,27 +19,32 @@ export function Benefits() {
   const itemsRef = useRef<HTMLDivElement[]>([]);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Animate items
-      itemsRef.current.forEach((item, index) => {
-        gsap.fromTo(
-          item,
-          { x: index % 2 === 0 ? -50 : 50, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 0.6,
-            delay: index * 0.1,
-            scrollTrigger: {
-              trigger: item,
-              start: "top 85%",
-            },
-          }
-        );
-      });
-    }, sectionRef);
+    const mm = gsap.matchMedia();
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        // Animate items
+        itemsRef.current.forEach((item, index) => {
+          gsap.fromTo(
+            item,
+            { x: index % 2 === 0 ? -50 : 50, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.6,
+              delay: index * 0.1,
+              scrollTrigger: {
+                trigger: item,
+                start: "top 85%",
+              },
+            }
+          );
+        });
+      },
+      sectionRef
+    );
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (

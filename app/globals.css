@@ -237,7 +237,18 @@
   );
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+/* Scroll suave solo si el usuario no pidió reducir el movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
 }

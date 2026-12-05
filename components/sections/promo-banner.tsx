@@ -15,23 +15,28 @@ export function PromoBanner() {
   const bannerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".promo-content",
-        { scale: 0.95, opacity: 0 },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.8,
-          scrollTrigger: {
-            trigger: ".promo-content",
-            start: "top 85%",
-          },
-        }
-      );
-    }, bannerRef);
+    const mm = gsap.matchMedia();
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        gsap.fromTo(
+          ".promo-content",
+          { scale: 0.95, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.8,
+            scrollTrigger: {
+              trigger: ".promo-content",
+              start: "top 85%",
+            },
+          }
+        );
+      },
+      bannerRef
+    );
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (

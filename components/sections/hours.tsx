@@ -36,24 +36,29 @@ export function Hours() {
   ];
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".hours-card",
-        { y: 40, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.15,
-          scrollTrigger: {
-            trigger: ".hours-card",
-            start: "top 85%",
-          },
-        }
-      );
-    }, sectionRef);
+    const mm = gsap.matchMedia();
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        gsap.fromTo(
+          ".hours-card",
+          { y: 40, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.15,
+            scrollTrigger: {
+              trigger: ".hours-card",
+              start: "top 85%",
+            },
+          }
+        );
+      },
+      sectionRef
+    );
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
@@ -96,7 +101,7 @@ export function Hours() {
             return (
               <div
                 key={item.label}
-                className={`hours-card relative p-8 rounded-2xl text-center transition-all duration-300 hover:-translate-y-2 ${
+                className={`hours-card relative p-8 rounded-2xl text-center transition-[box-shadow,translate] duration-300 hover:-translate-y-2 ${
                   item.highlight
                     ? "bg-gradient-to-br from-orange-500 to-yellow-500 text-white shadow-xl shadow-orange-500/30"
                     : "bg-white shadow-lg hover:shadow-xl"

@@ -53,7 +53,6 @@ export function MobileNav() {
 
       window.scrollTo({
         top: offsetPosition,
-        behavior: "smooth",
       });
     }
   };

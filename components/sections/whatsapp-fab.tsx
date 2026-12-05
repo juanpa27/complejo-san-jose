@@ -3,46 +3,23 @@
 import { getContent, getWhatsAppLink } from "@/lib/content";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function WhatsAppFAB() {
   const content = getContent();
   const fabRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Animate FAB entrance
-    gsap.fromTo(
-      fabRef.current,
-      { scale: 0, opacity: 0 },
-      {
-        scale: 1,
-        opacity: 1,
-        duration: 0.5,
-        delay: 1,
-        ease: "back.out(1.7)",
-      }
-    );
-
-    // Suave pulse al scrollear
-    ScrollTrigger.create({
-      trigger: "body",
-      start: "top top",
-      end: "bottom bottom",
-      onUpdate: (self) => {
-        // Pulse suave cada vez que el scroll cambia
-        if (fabRef.current && self.direction !== 0) {
-          gsap.to(fabRef.current, {
-            scale: 1.08,
-            duration: 0.3,
-            ease: "sine.out",
-            yoyo: true,
-            repeat: 1,
-          });
-        }
-      },
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Entrada del botón (el hover/tap lo resuelve CSS)
+      gsap.fromTo(
+        fabRef.current,
+        { scale: 0, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.5, delay: 1, ease: "back.out(1.7)" }
+      );
     });
+
+    return () => mm.revert();
   }, []);
 
   return (
