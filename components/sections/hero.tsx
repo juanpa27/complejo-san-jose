@@ -66,8 +66,18 @@ export function Hero() {
       ref={heroRef}
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-sky-800 via-sky-700 to-cyan-700" />
+      {/* Foto de fondo */}
+      <Image
+        src={hero.image}
+        alt={hero.imageAlt}
+        fill
+        sizes="(max-width: 768px) 190vw, 100vw"
+        className="object-cover"
+        loading="eager"
+        fetchPriority="high"
+      />
+      {/* Capa oscura: asegura contraste del texto blanco aun sobre zonas claras */}
+      <div className="absolute inset-0 bg-gradient-to-b from-sky-950/75 via-sky-950/65 to-cyan-950/70" />
 
       {/* Main content */}
       <div className="relative z-10 container mx-auto px-4 text-center py-24 md:py-32 lg:py-40">

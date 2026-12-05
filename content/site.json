@@ -259,11 +259,13 @@
       "recreación familiar paraguay",
       "eventos deportivos caaguazú"
     ],
-    "ogImage": "/images/og.png"
+    "ogImage": "/images/og.jpg"
   },
   "content": {
     "hero": {
       "title": "San José",
+      "image": "/images/hero/piscina-hero.webp",
+      "imageAlt": "Vista aérea de la piscina del Complejo San José en Caaguazú",
       "subtitle": "Tu destino recreativo y deportivo en",
       "location": "Caaguazú, Paraguay",
       "tagline": "Deportes, piscina y recreación en un solo lugar",

@@ -110,6 +110,8 @@ export interface ContentSections {
 
 export interface HeroContent {
   title: string;
+  image: string;
+  imageAlt: string;
   subtitle: string;
   location: string;
   tagline: string;

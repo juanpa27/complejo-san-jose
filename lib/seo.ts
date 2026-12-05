@@ -60,9 +60,6 @@ export function generateSEOMetadata(overrides?: Partial<Metadata>): Metadata {
   return metadata;
 }
 
-/** "09:00 - 22:00" -> "09:00-22:00" (formato schema.org) */
-const toRange = (time: string) => time.replace(/\s/g, "");
-
 /**
  * Genera el JSON-LD schema para LocalBusiness
  */
@@ -72,28 +69,38 @@ export function generateLocalBusinessSchema() {
   const baseUrl =
     process.env.NEXT_PUBLIC_PRODUCTION_URL || process.env.NEXT_PUBLIC_SITE_URL || site.url;
 
+  // "09:00 - 22:00" -> opens / closes
+  const toOpeningHours = (dayOfWeek: string[], range: string) => {
+    const [opens, closes] = range.split("-").map((time) => time.trim());
+    return { "@type": "OpeningHoursSpecification", dayOfWeek, opens, closes };
+  };
+
   return {
     "@context": "https://schema.org",
     "@type": "SportsActivityLocation",
     "@id": `${baseUrl}#organization`,
     name: site.name,
     description: config.seo.description,
-    image: `${baseUrl}${config.seo.ogImage}`,
+    image: [`${baseUrl}${config.content.hero.image}`, `${baseUrl}${config.seo.ogImage}`],
     url: baseUrl,
-    telephone: site.phone,
+    telephone: `+${site.whatsapp}`,
     email: site.email,
     address: {
       "@type": "PostalAddress",
       addressLocality: site.city,
+      addressRegion: "Caaguazú",
       addressCountry: "PY",
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: site.geo.latitude,
-      longitude: site.geo.longitude,
+      latitude: Number(site.geo.latitude),
+      longitude: Number(site.geo.longitude),
     },
     hasMap: site.mapsUrl,
-    openingHours: [`Mo-Fr ${toRange(hours.weekdays.time)}`, `Sa-Su ${toRange(hours.weekend.time)}`],
+    openingHoursSpecification: [
+      toOpeningHours(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], hours.weekdays.time),
+      toOpeningHours(["Saturday", "Sunday"], hours.weekend.time),
+    ],
     priceRange: "$$",
     sameAs: Object.values(site.social).filter(Boolean),
   };
