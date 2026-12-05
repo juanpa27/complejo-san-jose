@@ -85,9 +85,7 @@ export function Hours() {
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 text-balance">
             {hoursContent.title}{" "}
-            <span className="text-orange-500">
-              {hoursContent.titleHighlight || "todos los días"}
-            </span>
+            <span className="text-orange-500">{hoursContent.titleHighlight}</span>
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto text-pretty">
             {hoursContent.subtitle}
@@ -101,7 +99,7 @@ export function Hours() {
             return (
               <div
                 key={item.label}
-                className={`hours-card relative p-8 rounded-2xl text-center transition-[box-shadow,translate] duration-300 hover:-translate-y-2 ${
+                className={`hours-card relative p-8 rounded-2xl text-center transition-shadow duration-300 ${
                   item.highlight
                     ? "bg-gradient-to-br from-orange-500 to-yellow-500 text-white shadow-xl shadow-orange-500/30"
                     : "bg-white shadow-lg hover:shadow-xl"

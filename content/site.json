@@ -285,7 +285,8 @@
     },
     "hours": {
       "badge": "Horarios",
-      "title": "Abierto toda la semana",
+      "title": "Abierto",
+      "titleHighlight": "toda la semana",
       "subtitle": "Horarios flexibles para que disfrutes cuando más te convenga"
     },
     "location": {

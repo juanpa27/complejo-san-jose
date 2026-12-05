@@ -85,7 +85,7 @@ export function Header() {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative w-14 h-14 transition-transform duration-300 group-hover:scale-110">
+              <div className="relative w-14 h-14 transition-transform duration-300">
                 <Image
                   src="/images/logo.webp"
                   alt="Complejo San José"
@@ -115,7 +115,7 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   aria-current={activeHref === link.href ? "location" : undefined}
-                  className={`aria-[current]:bg-cyan-900 aria-[current]:text-white px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:scale-110 ${
+                  className={`aria-[current]:bg-cyan-900 aria-[current]:text-white px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
                     isScrolled
                       ? "text-white hover:text-white hover:bg-cyan-900"
                       : "text-gray-700 hover:text-white hover:bg-cyan-900"
@@ -130,7 +130,7 @@ export function Header() {
             <div className="hidden lg:flex items-center gap-3">
               <Button
                 asChild
-                className="bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white font-semibold px-6 shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-all duration-300 hover:scale-105"
+                className="bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white font-semibold px-6 shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-all duration-300"
               >
                 <a
                   href={getWhatsAppLink(content.whatsappMessages.reserva)}

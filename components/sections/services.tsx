@@ -214,7 +214,7 @@ export function Services() {
         // Animate section title
         gsap.fromTo(
           ".services-title",
-          { y: 50, opacity: 0 },
+          { y: 24, opacity: 0 },
           {
             y: 0,
             opacity: 1,
@@ -230,11 +230,10 @@ export function Services() {
         cardsRef.current.forEach((card, index) => {
           gsap.fromTo(
             card,
-            { y: 60, opacity: 0, scale: 0.9 },
+            { y: 24, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              scale: 1,
               duration: 0.6,
               delay: index * 0.1,
               scrollTrigger: {

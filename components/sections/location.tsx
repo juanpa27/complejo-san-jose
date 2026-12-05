@@ -21,9 +21,9 @@ export function Location() {
       () => {
         gsap.fromTo(
           ".location-content",
-          { x: -50, opacity: 0 },
+          { y: 24, opacity: 0 },
           {
-            x: 0,
+            y: 0,
             opacity: 1,
             duration: 0.8,
             scrollTrigger: {
@@ -35,9 +35,9 @@ export function Location() {
 
         gsap.fromTo(
           ".location-map",
-          { x: 50, opacity: 0 },
+          { y: 24, opacity: 0 },
           {
-            x: 0,
+            y: 0,
             opacity: 1,
             duration: 0.8,
             scrollTrigger: {

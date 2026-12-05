@@ -21,9 +21,9 @@ export function PromoBanner() {
       () => {
         gsap.fromTo(
           ".promo-content",
-          { scale: 0.95, opacity: 0 },
+          { y: 24, opacity: 0 },
           {
-            scale: 1,
+            y: 0,
             opacity: 1,
             duration: 0.8,
             scrollTrigger: {
@@ -41,22 +41,8 @@ export function PromoBanner() {
 
   return (
     <section ref={bannerRef} className="relative py-16 overflow-hidden">
-      {/* Background with gradient - reduced animation */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500 via-cyan-400 to-blue-600 opacity-95" />
-
-      {/* Subtle animated overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent animate-shimmer" />
-
-      {/* Animated background pattern - less intense */}
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-0 w-full h-full opacity-40">
-          {/* Reduced sparkle effects */}
-          <div className="absolute top-4 left-[10%] w-1.5 h-1.5 bg-white rounded-full animate-float" />
-          <div className="absolute top-8 right-[30%] w-1 h-1 bg-white rounded-full animate-float animation-delay-300" />
-          <div className="absolute bottom-6 left-[20%] w-1.5 h-1.5 bg-white rounded-full animate-float animation-delay-500" />
-          <div className="absolute bottom-4 right-[15%] w-1 h-1 bg-white rounded-full animate-float animation-delay-400" />
-        </div>
-      </div>
+      {/* Fondo: tonos oscuros para que el texto blanco se lea */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-700 via-cyan-700 to-blue-800" />
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="promo-content max-w-5xl mx-auto text-center">
@@ -102,7 +88,7 @@ export function PromoBanner() {
             <Button
               asChild
               size="lg"
-              className="bg-white text-blue-600 hover:bg-gray-100 font-bold text-lg px-8 py-6 rounded-full shadow-xl hover:shadow-2xl transition-all hover:scale-105"
+              className="bg-white text-blue-600 hover:bg-gray-100 font-bold text-lg px-8 py-6 rounded-full shadow-xl hover:shadow-2xl transition-shadow"
             >
               <a
                 href={getWhatsAppLink(content.whatsappMessages.piscina)}
@@ -120,7 +106,7 @@ export function PromoBanner() {
           <p className="text-lg text-white font-medium mb-2">
             Más info: {content.site.phoneDisplay}
           </p>
-          <p className="text-sm text-white/80">{poolPrices.footnote}</p>
+          <p className="text-sm text-white">{poolPrices.footnote}</p>
         </div>
       </div>
     </section>

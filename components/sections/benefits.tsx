@@ -27,9 +27,9 @@ export function Benefits() {
         itemsRef.current.forEach((item, index) => {
           gsap.fromTo(
             item,
-            { x: index % 2 === 0 ? -50 : 50, opacity: 0 },
+            { y: 24, opacity: 0 },
             {
-              x: 0,
+              y: 0,
               opacity: 1,
               duration: 0.6,
               delay: index * 0.1,
@@ -80,14 +80,12 @@ export function Benefits() {
                 }}
                 className="group relative"
               >
-                <div className="relative bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1">
+                <div className="relative bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500">
                   {/* Icon */}
                   <div className="relative mb-6">
-                    <div className="w-14 h-14 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-xl flex items-center justify-center shadow-lg shadow-cyan-500/30 group-hover:scale-110 transition-transform duration-300">
+                    <div className="w-14 h-14 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-xl flex items-center justify-center shadow-lg shadow-cyan-500/30 transition-transform duration-300">
                       <Icon className="w-7 h-7 text-white" />
                     </div>
-                    {/* Shimmer effect */}
-                    <div className="absolute inset-0 w-14 h-14 rounded-xl animate-shimmer opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
 
                   {/* Content */}
