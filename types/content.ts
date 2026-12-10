@@ -51,6 +51,8 @@ export interface BookingService {
   label: string;
   /** Características que muestra la tarjeta de la sección Turnos */
   highlights: string[];
+  /** Foto de la tarjeta de Turnos; si falta se usa cardImage del servicio */
+  photo?: string;
   /** Solo si el servicio atiende otro número; si falta se usa site.whatsapp */
   whatsapp?: string;
   courts: string[];

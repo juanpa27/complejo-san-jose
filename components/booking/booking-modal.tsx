@@ -366,7 +366,7 @@ function BookingFlow({ initialService }: { initialService: BookingSlug | null })
               href={getBookingLink(service, { court, day, slot, players })}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-orange-500 to-yellow-500 text-sm font-semibold text-white shadow-lg shadow-orange-500/30 outline-none transition-colors hover:from-orange-600 hover:to-yellow-600 focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-offset-2"
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-orange-500 to-yellow-500 text-sm font-semibold text-gray-950 shadow-lg shadow-orange-500/30 outline-none transition-colors hover:from-orange-400 hover:to-yellow-400 focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-offset-2"
             >
               <WhatsAppIcon className="size-5" />
               {texts.send}

@@ -39,7 +39,8 @@
       "futbol": {
         "_todo": "TODO: 16:00 a 22:00 sale de una historia del complejo; confirmar días y canchas",
         "label": "Fútbol",
-        "highlights": ["Fútbol 5 y 7", "Iluminación nocturna", "Césped sintético"],
+        "highlights": ["Fútbol 5 y 7", "Iluminación nocturna", "Vestuarios"],
+        "photo": "/images/services/futbol-tirolesa/cards/futbol-tirolesa-card-07.webp",
         "courts": ["Cancha de Fútbol 5", "Cancha de Fútbol 7"],
         "slots": {
           "weekday": { "from": "16:00", "to": "22:00" },
@@ -64,10 +65,10 @@
       "title": "Pedí tu",
       "titleHighlight": "turno",
       "subtitle": "Elegí cancha, día y hora, y envianos el pedido por WhatsApp",
-      "cardCta": "Pedir turno"
+      "cardCta": "Reservar cancha"
     },
     "texts": {
-      "title": "Pedir turno",
+      "title": "Reservar cancha",
       "cardButton": "Reservar",
       "step": "Paso {actual} de {total}",
       "back": "Volver",

@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { CalendarCheck } from "lucide-react";
 import { useBooking } from "@/components/booking/booking-provider";
 import { getContent, getServiceBySlug } from "@/lib/content";
 import { bookingUIConfig } from "@/lib/services-ui";
-import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import type { BookingSlug } from "@/types/content";
 
 export function Turnos() {
@@ -27,7 +27,7 @@ export function Turnos() {
         <div className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-2">
           {(Object.keys(services) as BookingSlug[]).map((slug) => {
             const { icon: Icon, accent, border } = bookingUIConfig[slug];
-            const photo = getServiceBySlug(slug)?.cardImage;
+            const photo = services[slug].photo ?? getServiceBySlug(slug)?.cardImage;
             return (
               <button
                 key={slug}
@@ -36,37 +36,46 @@ export function Turnos() {
                 aria-haspopup="dialog"
                 aria-label={`${section.cardCta}: ${services[slug].label}`}
                 aria-describedby={`turno-${slug}`}
-                className={`group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-3xl border-b-4 ${border} bg-gray-950 text-left text-white shadow-xl outline-none transition-shadow duration-300 hover:shadow-2xl focus-visible:ring-2 focus-visible:ring-cyan-700 focus-visible:ring-offset-2`}
+                className={`group flex flex-col overflow-hidden rounded-3xl border-b-4 ${border} bg-sky-950 text-left text-white shadow-xl outline-none transition-shadow duration-300 hover:shadow-2xl focus-visible:ring-2 focus-visible:ring-cyan-700 focus-visible:ring-offset-2`}
               >
-                {/* La foto ocupa la parte de arriba para que el texto no tape a los jugadores */}
-                <span className="absolute inset-x-0 top-0 h-3/4 overflow-hidden">
+                <span className="relative block aspect-[4/3] w-full overflow-hidden">
                   {photo && (
                     <Image
                       src={photo}
                       alt=""
                       fill
-                      sizes="(max-width: 640px) 140vw, 600px"
+                      sizes="(max-width: 640px) 100vw, 450px"
                       className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
                     />
                   )}
-                  <span className="absolute inset-0 bg-linear-to-t from-gray-950 from-5% via-gray-950/35 via-35% to-transparent to-60%" />
+                  <span className="absolute inset-0 bg-linear-to-t from-sky-950 to-transparent to-35%" />
                 </span>
 
-                <span className="relative block p-5">
-                  <span className="mb-2 flex items-center gap-3">
+                <span className="relative flex flex-1 flex-col px-6 pt-6 pb-7">
+                  <span className="flex items-center gap-3">
                     <span
-                      className={`flex size-10 shrink-0 items-center justify-center rounded-full ${accent}`}
+                      className={`flex size-9 shrink-0 items-center justify-center rounded-full ${accent}`}
                     >
-                      <Icon className="size-6" aria-hidden="true" />
+                      <Icon className="size-5" aria-hidden="true" />
                     </span>
-                    <span className="text-2xl font-bold">{services[slug].label}</span>
+                    <span className="text-xl font-bold">{services[slug].label}</span>
                   </span>
-                  <span id={`turno-${slug}`} className="mb-4 block text-sm text-gray-200">
-                    {services[slug].highlights.join(" · ")}
+                  <span id={`turno-${slug}`} className="mt-3 flex flex-wrap gap-2">
+                    {services[slug].highlights.map((highlight) => (
+                      <span
+                        key={highlight}
+                        className="rounded-full bg-white/10 px-3 py-1 text-sm leading-relaxed text-white/80"
+                      >
+                        {highlight}
+                      </span>
+                    ))}
                   </span>
-                  <span className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-linear-to-r from-orange-500 to-yellow-500 text-sm font-semibold text-white shadow-lg shadow-orange-500/30 transition-colors group-hover:from-orange-600 group-hover:to-yellow-600">
-                    <WhatsAppIcon className="size-5" />
-                    {section.cardCta}
+                  {/* mt-auto: los botones quedan alineados aunque las etiquetas ocupen distinto */}
+                  <span className="mt-auto block pt-6">
+                    <span className="flex h-12 items-center justify-center gap-2 rounded-full bg-linear-to-r from-orange-500 to-yellow-500 text-sm font-semibold text-gray-950 shadow-lg shadow-orange-500/30 transition-colors group-hover:from-orange-400 group-hover:to-yellow-400">
+                      <CalendarCheck className="size-5" aria-hidden="true" />
+                      {section.cardCta}
+                    </span>
                   </span>
                 </span>
               </button>
