@@ -2,11 +2,12 @@
 
 import { getContent, getWhatsAppLink } from "@/lib/content";
 import { useEffect, useState } from "react";
-import { Home, LayoutGrid, Clock, MapPin } from "lucide-react";
+import { Home, LayoutGrid, CalendarCheck, Clock, MapPin } from "lucide-react";
 
 const navItems = [
   { href: "#inicio", label: "Inicio", icon: Home },
   { href: "#servicios", label: "Servicios", icon: LayoutGrid },
+  { href: "#turnos", label: "Turnos", icon: CalendarCheck },
   { href: "#horarios", label: "Horarios", icon: Clock },
   { href: "#ubicacion", label: "Ubicación", icon: MapPin },
 ];
@@ -62,17 +63,17 @@ export function MobileNav() {
 
   return (
     <nav
-      className={`md:hidden fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-md items-center gap-2 transition-[translate,visibility] duration-300 ${
+      className={`md:hidden fixed inset-x-2 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-md items-center gap-1.5 transition-[translate,visibility] duration-300 ${
         isVisible ? "visible translate-y-0" : "invisible translate-y-[calc(100%+3rem)]"
       }`}
     >
-      {/* Cápsula: los 4 lugares de la página. WhatsApp va aparte porque es una acción */}
-      <div className="glass glass-strength-20 glass-blur-3 glass-saturation-180 flex-1 rounded-full bg-cyan-950/45 p-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_24px_rgba(8,51,68,0.3)]">
-        <div className="relative grid grid-cols-4">
-          {/* Gota: se desliza bajo la sección actual (4 columnas iguales) */}
+      {/* Cápsula: los 5 lugares de la página. WhatsApp va aparte porque es una acción */}
+      <div className="glass glass-strength-20 glass-blur-3 glass-saturation-180 flex-1 rounded-full bg-cyan-950/45 p-1 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_24px_rgba(8,51,68,0.3)]">
+        <div className="relative grid grid-cols-5">
+          {/* Gota: se desliza bajo la sección actual (5 columnas iguales) */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-1/4 motion-safe:transition-[translate] motion-safe:duration-300 motion-safe:ease-out"
+            className="pointer-events-none absolute inset-y-0 left-0 w-1/5 motion-safe:transition-[translate] motion-safe:duration-300 motion-safe:ease-out"
             style={{ translate: `${activeIndex * 100}%` }}
           >
             <span className="gota gota-barra block h-full w-full" />
@@ -86,7 +87,7 @@ export function MobileNav() {
                 key={item.href}
                 onClick={() => scrollToSection(item.href)}
                 aria-current={isActive ? "location" : undefined}
-                className={`relative flex h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-medium transition-colors active:bg-white/10 ${
+                className={`relative flex h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[10.5px] font-medium transition-colors active:bg-white/10 ${
                   isActive ? "text-white" : "text-white/90 [text-shadow:0_1px_3px_rgb(0_0_0/0.5)]"
                 }`}
               >
@@ -104,7 +105,7 @@ export function MobileNav() {
         href={getWhatsAppLink(content.whatsappMessages.reserva)}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex size-15 shrink-0 items-center justify-center rounded-full bg-green-600 text-white shadow-lg shadow-green-900/30 transition-colors active:bg-green-700"
+        className="flex size-13 shrink-0 items-center justify-center rounded-full bg-green-600 text-white shadow-lg shadow-green-900/30 transition-colors active:bg-green-700"
         aria-label="Chat por WhatsApp"
       >
         <svg className="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">

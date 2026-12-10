@@ -2,6 +2,7 @@
 export interface SiteConfig {
   site: SiteInfo;
   hours: Hours;
+  booking: BookingConfig;
   whatsappMessages: WhatsAppMessages;
   poolPrices: PoolPrices;
   benefits: string[];
@@ -42,6 +43,53 @@ export interface Hours {
 export interface Schedule {
   label: string;
   time: string;
+}
+
+export type BookingSlug = "futbol" | "padel";
+
+export interface BookingService {
+  label: string;
+  /** Solo si el servicio atiende otro número; si falta se usa site.whatsapp */
+  whatsapp?: string;
+  courts: string[];
+  slots: Record<"weekday" | "weekend", { from: string; to: string }>;
+  players: { min: number; max: number; default: number };
+}
+
+export interface BookingConfig {
+  daysAhead: number;
+  timeZone: string;
+  services: Record<BookingSlug, BookingService>;
+  section: ServicesContent & { cardCta: string; cardDetail: string };
+  texts: Record<
+    | "title"
+    | "cardButton"
+    | "step"
+    | "back"
+    | "close"
+    | "next"
+    | "today"
+    | "busy"
+    | "noSlots"
+    | "stepService"
+    | "stepCourt"
+    | "stepDay"
+    | "stepTime"
+    | "stepPlayers"
+    | "stepSummary"
+    | "morePlayers"
+    | "lessPlayers"
+    | "person"
+    | "people"
+    | "labelCourt"
+    | "labelDay"
+    | "labelTime"
+    | "labelPlayers"
+    | "disclaimer"
+    | "send"
+    | "message",
+    string
+  >;
 }
 
 export interface WhatsAppMessages {

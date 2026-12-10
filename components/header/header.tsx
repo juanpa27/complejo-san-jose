@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 const navLinks = [
   { href: "#inicio", label: "Inicio" },
   { href: "#servicios", label: "Servicios" },
+  { href: "#turnos", label: "Pedir turno" },
   { href: "#beneficios", label: "Beneficios" },
   { href: "#horarios", label: "Horarios" },
   { href: "#ubicacion", label: "Ubicación" },
@@ -138,7 +139,7 @@ export function Header() {
                   onMouseEnter={() => setHoveredHref(link.href)}
                   onFocus={() => setHoveredHref(link.href)}
                   onBlur={() => setHoveredHref(null)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 ${
+                  className={`whitespace-nowrap px-2.5 xl:px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 ${
                     isScrolled ? "text-white" : "text-gray-700 aria-[current]:text-cyan-900"
                   }`}
                 >

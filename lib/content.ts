@@ -35,10 +35,10 @@ export function getFeaturedServices() {
 /**
  * Genera el enlace de WhatsApp con mensaje personalizado
  */
-export function getWhatsAppLink(message?: string): string {
+export function getWhatsAppLink(message?: string, phone?: string): string {
   const config = getSiteConfig();
   const encodedMessage = encodeURIComponent(message || config.whatsappMessages.default);
-  return `https://wa.me/${config.site.whatsapp}?text=${encodedMessage}`;
+  return `https://wa.me/${phone || config.site.whatsapp}?text=${encodedMessage}`;
 }
 
 /**

@@ -31,6 +31,69 @@
     "indicaciones": "Hola, necesito indicaciones para llegar",
     "piscina": "Hola, quiero consultar sobre la entrada a la piscina"
   },
+  "booking": {
+    "_todo": "TODO: horarios, canchas y personas son de ejemplo; confirmar con el dueño. El número de WhatsApp es site.whatsapp; agregar \"whatsapp\" en un servicio solo si atiende otro número.",
+    "daysAhead": 14,
+    "timeZone": "America/Asuncion",
+    "services": {
+      "futbol": {
+        "_todo": "TODO: 16:00 a 22:00 sale de una historia del complejo; confirmar días y canchas",
+        "label": "Fútbol",
+        "courts": ["Cancha de Fútbol 5", "Cancha de Fútbol 7"],
+        "slots": {
+          "weekday": { "from": "16:00", "to": "22:00" },
+          "weekend": { "from": "16:00", "to": "22:00" }
+        },
+        "players": { "min": 2, "max": 22, "default": 10 }
+      },
+      "padel": {
+        "_todo": "TODO: horarios de ejemplo (iguales a los del complejo); confirmar",
+        "label": "Pádel",
+        "courts": ["Cancha de Pádel 1", "Cancha de Pádel 2"],
+        "slots": {
+          "weekday": { "from": "09:00", "to": "22:00" },
+          "weekend": { "from": "08:00", "to": "23:00" }
+        },
+        "players": { "min": 2, "max": 4, "default": 4 }
+      }
+    },
+    "section": {
+      "badge": "Turnos",
+      "title": "Pedí tu",
+      "titleHighlight": "turno",
+      "subtitle": "Elegí cancha, día y hora, y envianos el pedido por WhatsApp",
+      "cardCta": "Pedir turno",
+      "cardDetail": "Turnos de 1 hora"
+    },
+    "texts": {
+      "title": "Pedir turno",
+      "cardButton": "Reservar",
+      "step": "Paso {actual} de {total}",
+      "back": "Volver",
+      "close": "Cerrar",
+      "next": "Continuar",
+      "today": "Hoy",
+      "busy": "ocupado",
+      "noSlots": "Ya no quedan turnos para este día",
+      "stepService": "¿Qué querés jugar?",
+      "stepCourt": "Elegí la cancha",
+      "stepDay": "Elegí el día",
+      "stepTime": "Elegí la hora",
+      "stepPlayers": "¿Cuántas personas van?",
+      "stepSummary": "Revisá tu pedido",
+      "morePlayers": "Agregar una persona",
+      "lessPlayers": "Quitar una persona",
+      "person": "persona",
+      "people": "personas",
+      "labelCourt": "Cancha",
+      "labelDay": "Día",
+      "labelTime": "Hora",
+      "labelPlayers": "Personas",
+      "disclaimer": "El turno queda confirmado cuando te respondemos por WhatsApp.",
+      "send": "Enviar por WhatsApp",
+      "message": "Hola, quiero reservar {cancha} el {dia} {fecha} de {inicio} a {fin} para {personas}."
+    }
+  },
   "poolPrices": {
     "badge": "Precios Entrada Piscina",
     "title": "¡Disfrutá del Verano!",

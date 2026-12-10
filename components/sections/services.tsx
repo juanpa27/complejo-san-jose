@@ -3,69 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronRight, ChevronDown, Camera } from "lucide-react";
-import {
-  GiTennisRacket,
-  GiTennisBall,
-  GiSwimfins,
-  GiWaterDrop,
-  GiSoccerBall,
-  GiVolleyballBall,
-  GiFishingHook,
-  GiFishingNet,
-  GiSteak,
-  GiBarbecue,
-  GiWoodCabin,
-  GiCampfire,
-} from "react-icons/gi";
-import { IconType } from "react-icons";
 import { Button } from "@/components/ui/button";
 import { ImageGalleryModal } from "@/components/ui/image-gallery-modal";
 import { getContent, getWhatsAppLink } from "@/lib/content";
+import { servicesUIConfig } from "@/lib/services-ui";
+import { isBookable } from "@/lib/booking";
+import { useBooking } from "@/components/booking/booking-provider";
 import type { Service } from "@/types/content";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
-
-// Configuración UI: iconos y gradientes (no editable por contenido)
-type ServiceUIConfig = {
-  iconLeft: IconType;
-  iconRight: IconType;
-  gradient: string;
-};
-
-const servicesUIConfig: Record<string, ServiceUIConfig> = {
-  padel: {
-    iconLeft: GiTennisRacket,
-    iconRight: GiTennisBall,
-    gradient: "from-cyan-500 to-blue-600",
-  },
-  piscina: {
-    iconLeft: GiSwimfins,
-    iconRight: GiWaterDrop,
-    gradient: "from-sky-400 to-cyan-500",
-  },
-  futbol: {
-    iconLeft: GiSoccerBall,
-    iconRight: GiVolleyballBall,
-    gradient: "from-green-500 to-emerald-600",
-  },
-  pesca: {
-    iconLeft: GiFishingHook,
-    iconRight: GiFishingNet,
-    gradient: "from-teal-500 to-cyan-600",
-  },
-  quinchos: {
-    iconLeft: GiBarbecue,
-    iconRight: GiSteak,
-    gradient: "from-orange-500 to-amber-500",
-  },
-  bungalows: {
-    iconLeft: GiWoodCabin,
-    iconRight: GiCampfire,
-    gradient: "from-amber-600 to-orange-600",
-  },
-};
 
 type ServiceCardProps = {
   service: Service;
@@ -77,6 +25,9 @@ function ServiceCard({ service, cardRef, onOpenGallery }: ServiceCardProps) {
   const uiConfig = servicesUIConfig[service.slug] || servicesUIConfig.piscina; // Fallback
   const [isExpanded, setIsExpanded] = useState(false);
   const hasGallery = service.gallery.length > 0;
+  const { openBooking } = useBooking();
+  const { texts } = getContent().booking;
+  const bookable = isBookable(service.slug) ? service.slug : null;
 
   return (
     <div
@@ -171,8 +122,15 @@ function ServiceCard({ service, cardRef, onOpenGallery }: ServiceCardProps) {
           asChild
           className={`w-full rounded-full bg-linear-to-r ${uiConfig.gradient} hover:opacity-90 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300`}
         >
+          {/* Fútbol y pádel abren el modal; el enlace a WhatsApp queda de respaldo sin JavaScript */}
           <a
             href={getWhatsAppLink(service.ctaMessage)}
+            onClick={(event) => {
+              if (!bookable) return;
+              event.preventDefault();
+              openBooking(bookable);
+            }}
+            aria-haspopup={bookable ? "dialog" : undefined}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2"
@@ -182,7 +140,7 @@ function ServiceCard({ service, cardRef, onOpenGallery }: ServiceCardProps) {
             </svg>
             {/* Texto variable en mobile, fijo en desktop */}
             <span className="md:hidden">{service.ctaMobile}</span>
-            <span className="hidden md:inline">Consultar</span>
+            <span className="hidden md:inline">{bookable ? texts.cardButton : "Consultar"}</span>
           </a>
         </Button>
       </div>
