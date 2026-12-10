@@ -13,7 +13,8 @@ import {
   type BookingDay,
   type Slot,
 } from "@/lib/booking";
-import { servicesUIConfig } from "@/lib/services-ui";
+import { bookingUIConfig, servicesUIConfig } from "@/lib/services-ui";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import type { BookingSlug } from "@/types/content";
 
 type Step = "service" | "court" | "day" | "time" | "players" | "summary";
@@ -212,7 +213,8 @@ function BookingFlow({ initialService }: { initialService: BookingSlug | null })
         {step === "service" && (
           <div className="grid grid-cols-2 gap-3">
             {(Object.keys(services) as BookingSlug[]).map((slug) => {
-              const { iconLeft: Icon, gradient } = servicesUIConfig[slug];
+              const { gradient } = servicesUIConfig[slug];
+              const Icon = bookingUIConfig[slug].icon;
               return (
                 <button
                   key={slug}
@@ -364,8 +366,9 @@ function BookingFlow({ initialService }: { initialService: BookingSlug | null })
               href={getBookingLink(service, { court, day, slot, players })}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-12 w-full items-center justify-center rounded-full bg-linear-to-r from-orange-500 to-yellow-500 font-bold text-gray-900 shadow-lg shadow-orange-500/30 outline-none transition-shadow hover:shadow-orange-500/50 focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-offset-2"
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-orange-500 to-yellow-500 text-sm font-semibold text-white shadow-lg shadow-orange-500/30 outline-none transition-colors hover:from-orange-600 hover:to-yellow-600 focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-offset-2"
             >
+              <WhatsAppIcon className="size-5" />
               {texts.send}
             </a>
           </>

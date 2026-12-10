@@ -39,6 +39,7 @@
       "futbol": {
         "_todo": "TODO: 16:00 a 22:00 sale de una historia del complejo; confirmar días y canchas",
         "label": "Fútbol",
+        "highlights": ["Fútbol 5 y 7", "Iluminación nocturna", "Césped sintético"],
         "courts": ["Cancha de Fútbol 5", "Cancha de Fútbol 7"],
         "slots": {
           "weekday": { "from": "16:00", "to": "22:00" },
@@ -49,6 +50,7 @@
       "padel": {
         "_todo": "TODO: horarios de ejemplo (iguales a los del complejo); confirmar",
         "label": "Pádel",
+        "highlights": ["2 canchas indoor", "Iluminación LED", "Alquiler de paletas"],
         "courts": ["Cancha de Pádel 1", "Cancha de Pádel 2"],
         "slots": {
           "weekday": { "from": "09:00", "to": "22:00" },
@@ -62,8 +64,7 @@
       "title": "Pedí tu",
       "titleHighlight": "turno",
       "subtitle": "Elegí cancha, día y hora, y envianos el pedido por WhatsApp",
-      "cardCta": "Pedir turno",
-      "cardDetail": "Turnos de 1 hora"
+      "cardCta": "Pedir turno"
     },
     "texts": {
       "title": "Pedir turno",

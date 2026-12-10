@@ -49,6 +49,8 @@ export type BookingSlug = "futbol" | "padel";
 
 export interface BookingService {
   label: string;
+  /** Características que muestra la tarjeta de la sección Turnos */
+  highlights: string[];
   /** Solo si el servicio atiende otro número; si falta se usa site.whatsapp */
   whatsapp?: string;
   courts: string[];
@@ -60,7 +62,7 @@ export interface BookingConfig {
   daysAhead: number;
   timeZone: string;
   services: Record<BookingSlug, BookingService>;
-  section: ServicesContent & { cardCta: string; cardDetail: string };
+  section: ServicesContent & { cardCta: string };
   texts: Record<
     | "title"
     | "cardButton"

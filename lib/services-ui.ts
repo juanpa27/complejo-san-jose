@@ -1,4 +1,6 @@
 import type { IconType } from "react-icons";
+import { PiSoccerBall, PiTennisBall } from "react-icons/pi";
+import type { BookingSlug } from "@/types/content";
 import {
   GiTennisRacket,
   GiTennisBall,
@@ -13,6 +15,15 @@ import {
   GiWoodCabin,
   GiCampfire,
 } from "react-icons/gi";
+
+// Turnos: íconos del mismo set y trazo (la pelota de pádel es como la de tenis) y color de acento
+export const bookingUIConfig: Record<
+  BookingSlug,
+  { icon: IconType; accent: string; border: string }
+> = {
+  futbol: { icon: PiSoccerBall, accent: "bg-emerald-600", border: "border-emerald-500" },
+  padel: { icon: PiTennisBall, accent: "bg-cyan-600", border: "border-cyan-400" },
+};
 
 // Configuración UI: iconos y gradientes (no editable por contenido)
 type ServiceUIConfig = {
