@@ -1,7 +1,7 @@
 "use client";
 
 import { getContent, getWhatsAppLink } from "@/lib/content";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X, Phone, MapPin, Clock } from "lucide-react";
@@ -22,6 +22,24 @@ export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const [activeHref, setActiveHref] = useState("#inicio");
+
+  // Gota de vidrio: descansa en la sección actual y sigue al mouse o al foco
+  const navRef = useRef<HTMLElement>(null);
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+  const [drop, setDrop] = useState<{ left: number; width: number } | null>(null);
+  const dropHref = hoveredHref ?? activeHref;
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    // ResizeObserver mide al empezar y cada vez que cambia el ancho del menú
+    const observer = new ResizeObserver(() => {
+      const link = nav.querySelector<HTMLElement>(`a[href="${dropHref}"]`);
+      if (link) setDrop({ left: link.offsetLeft, width: link.offsetWidth });
+    });
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, [dropHref]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -66,15 +84,13 @@ export function Header() {
 
       {/* Main header */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? "bg-gray-800/60 shadow-2xl" : "bg-white shadow-sm"
+        className={`glass glass-strength-10 glass-blur-8 glass-saturation-150 fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isScrolled ? "bg-gray-800/50 shadow-2xl" : "bg-white/85 shadow-sm"
         }`}
         style={
           isScrolled
             ? {
-                backdropFilter: "blur(30px)",
-                WebkitBackdropFilter: "blur(30px)",
-                borderBottom: "1px solid rgba(6, 182, 212, 0.3)",
+                borderBottom:"1px solid rgba(6, 182, 212, 0.3)",
                 boxShadow:
                   "0 4px 30px rgba(6, 182, 212, 0.15), inset 0 -1px 0 rgba(6, 182, 212, 0.4)",
               }
@@ -109,21 +125,39 @@ export function Header() {
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-1">
+            <nav
+              ref={navRef}
+              onMouseLeave={() => setHoveredHref(null)}
+              className="relative hidden lg:flex items-center gap-1"
+            >
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   aria-current={activeHref === link.href ? "location" : undefined}
-                  className={`aria-[current]:bg-cyan-900 aria-[current]:text-white px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                    isScrolled
-                      ? "text-white hover:text-white hover:bg-cyan-900"
-                      : "text-gray-700 hover:text-white hover:bg-cyan-900"
+                  onMouseEnter={() => setHoveredHref(link.href)}
+                  onFocus={() => setHoveredHref(link.href)}
+                  onBlur={() => setHoveredHref(null)}
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 ${
+                    isScrolled ? "text-white" : "text-gray-700 aria-[current]:text-cyan-900"
                   }`}
                 >
                   {link.label}
                 </Link>
               ))}
+              {drop && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-0 top-1/2 h-10 -mt-5 motion-safe:transition-[translate,width] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.34,1.45,0.64,1)]"
+                  style={{ translate: `${drop.left}px`, width: drop.width }}
+                >
+                  {/* key: reinicia el "rebote" de la gota en cada cambio */}
+                  <span
+                    key={dropHref}
+                    className="gota block h-full w-full"
+                  />
+                </span>
+              )}
             </nav>
 
             {/* CTA Button */}
@@ -167,7 +201,7 @@ export function Header() {
           }`}
         >
           <div
-            className={`px-4 py-4 space-y-2 ${isScrolled ? "bg-cyan-800/95" : "bg-white border-t"}`}
+            className={`px-4 py-4 space-y-2 ${isScrolled ? "bg-cyan-900/50" : "bg-white/50 border-t border-white/50"}`}
           >
             {navLinks.map((link) => (
               <Link
@@ -175,7 +209,7 @@ export function Header() {
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
                 aria-current={activeHref === link.href ? "location" : undefined}
-                className={`aria-[current]:bg-cyan-900 aria-[current]:text-white block px-4 py-3 rounded-lg font-medium transition-colors ${
+                className={`aria-[current]:[&]:bg-white/10 aria-[current]:shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),inset_0_0_0_1px_rgba(127,127,127,0.25)] block px-4 py-3 rounded-full font-medium transition-colors ${
                   isScrolled
                     ? "text-white hover:bg-white/10"
                     : "text-gray-700 hover:bg-cyan-50 hover:text-cyan-600"
