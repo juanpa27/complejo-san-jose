@@ -72,10 +72,10 @@ export function MobileNav() {
           {/* Gota: se desliza bajo la sección actual (4 columnas iguales) */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-1/4 motion-safe:transition-[translate] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.34,1.45,0.64,1)]"
+            className="pointer-events-none absolute inset-y-0 left-0 w-1/4 motion-safe:transition-[translate] motion-safe:duration-300 motion-safe:ease-out"
             style={{ translate: `${activeIndex * 100}%` }}
           >
-            <span key={activeSection} className="gota gota-barra block h-full w-full" />
+            <span className="gota gota-barra block h-full w-full" />
           </span>
 
           {navItems.map((item) => {
