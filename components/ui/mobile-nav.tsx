@@ -7,7 +7,7 @@ import { Home, LayoutGrid, CalendarCheck, Clock, MapPin } from "lucide-react";
 const navItems = [
   { href: "#inicio", label: "Inicio", icon: Home },
   { href: "#servicios", label: "Servicios", icon: LayoutGrid },
-  { href: "#turnos", label: "Turnos", icon: CalendarCheck },
+  { href: "#turnos", label: "Reservar", icon: CalendarCheck },
   { href: "#horarios", label: "Horarios", icon: Clock },
   { href: "#ubicacion", label: "Ubicación", icon: MapPin },
 ];
@@ -48,15 +48,7 @@ export function MobileNav() {
 
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
-    if (element) {
-      const offset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-      });
-    }
+    element?.scrollIntoView(); // respeta el scroll-mt de cada sección
   };
 
   const activeIndex = navItems.findIndex((item) => item.href === `#${activeSection}`);

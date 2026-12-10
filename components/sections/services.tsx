@@ -212,7 +212,7 @@ export function Services() {
     <section
       id="servicios"
       ref={sectionRef}
-      className="relative pt-12 pb-24 bg-linear-to-b from-cyan-600 to-cyan-700 overflow-hidden"
+      className="relative scroll-mt-20 pt-12 pb-24 bg-linear-to-b from-cyan-600 to-cyan-700 overflow-hidden"
     >
       {/* Background pattern */}
       <div className="absolute inset-0 opacity-10 mask-[linear-gradient(to_bottom,transparent,black_20rem)]">

@@ -46,7 +46,7 @@ export function FAQ() {
     <section
       id="faq"
       ref={sectionRef}
-      className="relative py-24 bg-gradient-to-b from-gray-50 to-white overflow-hidden"
+      className="relative scroll-mt-20 py-24 bg-gradient-to-b from-gray-50 to-white overflow-hidden"
     >
       {/* Decorative elements */}
       <div className="absolute top-1/4 left-0 w-64 h-64 bg-cyan-100 rounded-full -translate-x-1/2 blur-3xl opacity-50" />

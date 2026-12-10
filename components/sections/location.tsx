@@ -54,7 +54,7 @@ export function Location() {
   }, []);
 
   return (
-    <section id="ubicacion" ref={sectionRef} className="relative py-24 bg-white overflow-hidden">
+    <section id="ubicacion" ref={sectionRef} className="relative scroll-mt-20 py-24 bg-white overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Content */}

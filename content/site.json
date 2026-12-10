@@ -39,7 +39,7 @@
       "futbol": {
         "_todo": "TODO: 16:00 a 22:00 sale de una historia del complejo; confirmar días y canchas",
         "label": "Fútbol",
-        "highlights": ["Fútbol 5 y 7", "Iluminación nocturna", "Vestuarios"],
+        "highlights": ["F5 y F7", "Luz nocturna", "Vestuarios"],
         "photo": "/images/services/futbol-tirolesa/cards/futbol-tirolesa-card-07.webp",
         "courts": ["Cancha de Fútbol 5", "Cancha de Fútbol 7"],
         "slots": {
@@ -51,7 +51,7 @@
       "padel": {
         "_todo": "TODO: horarios de ejemplo (iguales a los del complejo); confirmar",
         "label": "Pádel",
-        "highlights": ["2 canchas indoor", "Iluminación LED", "Alquiler de paletas"],
+        "highlights": ["2 indoor", "Luz LED", "Paletas"],
         "courts": ["Cancha de Pádel 1", "Cancha de Pádel 2"],
         "slots": {
           "weekday": { "from": "09:00", "to": "22:00" },
@@ -61,10 +61,10 @@
       }
     },
     "section": {
-      "badge": "Turnos",
-      "title": "Pedí tu",
-      "titleHighlight": "turno",
-      "subtitle": "Elegí cancha, día y hora, y envianos el pedido por WhatsApp",
+      "badge": "Reservas",
+      "title": "Reservá tu",
+      "titleHighlight": "cancha",
+      "subtitle": "Elegí cancha, día y hora, y envianos tu reserva por WhatsApp",
       "cardCta": "Reservar cancha"
     },
     "texts": {
@@ -76,13 +76,13 @@
       "next": "Continuar",
       "today": "Hoy",
       "busy": "ocupado",
-      "noSlots": "Ya no quedan turnos para este día",
+      "noSlots": "Ya no quedan horarios para este día",
       "stepService": "¿Qué querés jugar?",
       "stepCourt": "Elegí la cancha",
       "stepDay": "Elegí el día",
       "stepTime": "Elegí la hora",
       "stepPlayers": "¿Cuántas personas van?",
-      "stepSummary": "Revisá tu pedido",
+      "stepSummary": "Revisá tu reserva",
       "morePlayers": "Agregar una persona",
       "lessPlayers": "Quitar una persona",
       "person": "persona",
@@ -91,7 +91,7 @@
       "labelDay": "Día",
       "labelTime": "Hora",
       "labelPlayers": "Personas",
-      "disclaimer": "El turno queda confirmado cuando te respondemos por WhatsApp.",
+      "disclaimer": "La reserva queda confirmada cuando te respondemos por WhatsApp.",
       "send": "Enviar por WhatsApp",
       "message": "Hola, quiero reservar {cancha} el {dia} {fecha} de {inicio} a {fin} para {personas}."
     }
@@ -190,7 +190,7 @@
       ],
       "priceText": "Desde Gs. 100.000 por hora",
       "ctaMessage": "Hola, quiero consultar por reserva de cancha de fútbol/vóley",
-      "ctaMobile": "Reservar turno",
+      "ctaMobile": "Reservar cancha",
       "cardImage": "/images/services/futbol-tirolesa/cards/futbol-tirolesa-card-14.webp",
       "gallery": [
         "/images/services/futbol-tirolesa/gallery/futbol-tirolesa-gallery-14.webp",

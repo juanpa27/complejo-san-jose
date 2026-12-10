@@ -65,7 +65,7 @@ export function Hours() {
     <section
       id="horarios"
       ref={sectionRef}
-      className="relative py-24 bg-gradient-to-br from-cyan-50 via-white to-orange-50 overflow-hidden"
+      className="relative scroll-mt-20 py-24 bg-gradient-to-br from-cyan-50 via-white to-orange-50 overflow-hidden"
     >
       {/* Decorative wave at top */}
       <div className="absolute top-0 left-0 right-0 h-20 overflow-hidden transform rotate-180">

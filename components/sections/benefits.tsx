@@ -48,7 +48,7 @@ export function Benefits() {
   }, []);
 
   return (
-    <section id="beneficios" ref={sectionRef} className="relative py-24 bg-white overflow-hidden">
+    <section id="beneficios" ref={sectionRef} className="relative scroll-mt-20 py-24 bg-white overflow-hidden">
       {/* Decorative elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-cyan-50 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-orange-50 rounded-full translate-x-1/2 translate-y-1/2 blur-3xl" />

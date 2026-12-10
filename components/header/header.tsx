@@ -86,17 +86,8 @@ export function Header() {
       {/* Main header */}
       <header
         className={`glass glass-strength-10 glass-blur-8 glass-saturation-150 fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? "bg-gray-800/50 shadow-2xl" : "bg-white/85 shadow-sm"
+          isScrolled ? "bg-gray-800/50 shadow-[0_8px_24px_rgba(0,0,0,0.18)]" : "bg-white/85 shadow-sm"
         }`}
-        style={
-          isScrolled
-            ? {
-                borderBottom:"1px solid rgba(6, 182, 212, 0.3)",
-                boxShadow:
-                  "0 4px 30px rgba(6, 182, 212, 0.15), inset 0 -1px 0 rgba(6, 182, 212, 0.4)",
-              }
-            : undefined
-        }
       >
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-20">

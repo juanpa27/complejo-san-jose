@@ -50,7 +50,7 @@ export function Hero() {
     <section
       id="inicio"
       ref={heroRef}
-      className="relative min-h-[88svh] flex items-center justify-center overflow-hidden"
+      className="relative scroll-mt-20 min-h-[88svh] flex items-center justify-center overflow-hidden"
     >
       {/* Foto de fondo */}
       <Image

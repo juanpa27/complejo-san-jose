@@ -12,7 +12,7 @@ export function Turnos() {
   const { openBooking } = useBooking();
 
   return (
-    <section id="turnos" className="bg-white py-20">
+    <section id="turnos" className="scroll-mt-20 bg-white py-20">
       <div className="container mx-auto px-4">
         <div className="mb-10 text-center">
           <span className="mb-4 inline-block rounded-full bg-cyan-100 px-4 py-1 text-sm font-medium text-cyan-800">
@@ -36,9 +36,9 @@ export function Turnos() {
                 aria-haspopup="dialog"
                 aria-label={`${section.cardCta}: ${services[slug].label}`}
                 aria-describedby={`turno-${slug}`}
-                className={`group flex flex-col overflow-hidden rounded-3xl border-b-4 ${border} bg-sky-950 text-left text-white shadow-xl outline-none transition-shadow duration-300 hover:shadow-2xl focus-visible:ring-2 focus-visible:ring-cyan-700 focus-visible:ring-offset-2`}
+                className={`group isolate flex flex-col overflow-hidden rounded-3xl border-b-4 ${border} bg-sky-950 text-left text-white shadow-xl outline-none transition-shadow duration-300 hover:shadow-2xl focus-visible:ring-2 focus-visible:ring-cyan-700 focus-visible:ring-offset-2`}
               >
-                <span className="relative block aspect-[4/3] w-full overflow-hidden">
+                <span className="relative block aspect-[16/10] w-full overflow-hidden sm:aspect-[4/3]">
                   {photo && (
                     <Image
                       src={photo}
@@ -48,10 +48,10 @@ export function Turnos() {
                       className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
                     />
                   )}
-                  <span className="absolute inset-0 bg-linear-to-t from-sky-950 to-transparent to-35%" />
                 </span>
 
-                <span className="relative flex flex-1 flex-col px-6 pt-6 pb-7">
+                {/* El degradé nace del panel y sube sobre la foto: así no queda línea de unión */}
+                <span className="relative -mt-0.5 flex flex-1 flex-col bg-sky-950 px-6 pt-6 pb-7 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-[calc(100%-1px)] before:h-24 before:bg-linear-to-t before:from-sky-950 before:to-transparent">
                   <span className="flex items-center gap-3">
                     <span
                       className={`flex size-9 shrink-0 items-center justify-center rounded-full ${accent}`}
@@ -64,7 +64,7 @@ export function Turnos() {
                     {services[slug].highlights.map((highlight) => (
                       <span
                         key={highlight}
-                        className="rounded-full bg-white/10 px-3 py-1 text-sm leading-relaxed text-white/80"
+                        className="rounded-full bg-white/10 px-3 py-1 text-xs leading-relaxed whitespace-nowrap text-white/80 sm:text-sm"
                       >
                         {highlight}
                       </span>
