@@ -62,8 +62,9 @@ export function Hero() {
         preload
         fetchPriority="high"
       />
-      {/* Capa oscura: asegura contraste del texto blanco aun sobre zonas claras */}
-      <div className="absolute inset-0 bg-gradient-to-b from-sky-950/75 via-sky-950/65 to-cyan-950/70" />
+      {/* Degradé: oscuro detrás del texto y en la base, suave arriba y a los costados.
+          Contraste del texto blanco >= 4.5:1: volver a medir si cambian valores o foto */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_110%_54%_at_50%_42%,rgb(8_47_73/0.65)_0%,rgb(8_47_73/0.6)_55%,transparent_100%),linear-gradient(to_bottom,rgb(8_47_73/0.05)_0%,rgb(8_47_73/0.15)_30%,rgb(8_47_73/0.2)_65%,rgb(8_47_73/0.55)_100%)] md:bg-[radial-gradient(ellipse_52%_56%_at_50%_50%,rgb(8_47_73/0.65)_0%,rgb(8_47_73/0.6)_55%,transparent_100%),linear-gradient(to_bottom,rgb(8_47_73/0.05)_0%,rgb(8_47_73/0.15)_30%,rgb(8_47_73/0.2)_65%,rgb(8_47_73/0.55)_100%)]" />
 
       {/* Main content */}
       <div className="relative z-10 container mx-auto px-4 text-center py-24 md:py-32 lg:py-40">
