@@ -59,7 +59,7 @@ export function Hero() {
         fill
         sizes="(max-width: 768px) 190vw, 100vw"
         className="object-cover"
-        loading="eager"
+        preload
         fetchPriority="high"
       />
       {/* Capa oscura: asegura contraste del texto blanco aun sobre zonas claras */}
