@@ -96,6 +96,8 @@
   --color-pasto: #94c021;
   --color-pasto-oscuro: #4d7c0f;
   --color-tinta: #1e1c17;
+  /* Verde de la ciudad: se usa en el nombre "Caaguazú" */
+  --color-caaguazu: #007c00;
   --font-sans: "Poppins", "Poppins Fallback", sans-serif;
   --font-mono: "Geist Mono", "Geist Mono Fallback";
   --font-heading: "Montserrat", "Montserrat Fallback", sans-serif;

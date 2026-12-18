@@ -30,7 +30,7 @@ function ServiceCard({ service, cardRef, onOpenGallery }: ServiceCardProps) {
   return (
     <div
       ref={cardRef}
-      className={`group relative bg-white rounded-3xl overflow-hidden shadow-xl transition-[box-shadow,translate] duration-300 hover:shadow-2xl hover:-translate-y-1 ${
+      className={`group relative bg-white rounded-3xl overflow-hidden shadow-lg transition-[box-shadow,translate] duration-300 hover:shadow-xl hover:-translate-y-1 ${
         service.featured ? "ring-2 ring-amarillo ring-offset-2 ring-offset-cyan-600" : ""
       }`}
     >

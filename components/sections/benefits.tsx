@@ -57,7 +57,7 @@ export function Benefits() {
           </span>
           <h2 className="text-4xl md:text-5xl font-semibold text-tinta mb-4 text-balance">
             {benefitsContent.title}{" "}
-            <span className="text-agua">{benefitsContent.titleHighlight}</span>
+            <span className="text-caaguazu">{benefitsContent.titleHighlight}</span>
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto text-pretty">
             {benefitsContent.subtitle}

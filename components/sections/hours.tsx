@@ -102,7 +102,7 @@ export function Hours() {
                 className={`hours-card relative p-8 rounded-2xl text-center transition-shadow duration-300 ${
                   item.highlight
                     ? "bg-agua text-white shadow-lg"
-                    : "bg-white shadow-lg hover:shadow-xl"
+                    : "bg-white shadow-md hover:shadow-lg"
                 }`}
               >
                 {/* Icon */}

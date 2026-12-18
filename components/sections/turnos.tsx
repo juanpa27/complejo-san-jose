@@ -36,7 +36,7 @@ export function Turnos() {
                 aria-haspopup="dialog"
                 aria-label={`${section.cardCta}: ${services[slug].label}`}
                 aria-describedby={`turno-${slug}`}
-                className={`group isolate flex flex-col overflow-hidden rounded-3xl border-b-4 ${border} bg-sky-950 text-left text-white shadow-xl outline-none transition-shadow duration-300 hover:shadow-2xl focus-visible:ring-2 focus-visible:ring-agua focus-visible:ring-offset-2`}
+                className={`group isolate flex flex-col overflow-hidden rounded-3xl border-b-4 ${border} bg-sky-950 text-left text-white shadow-lg outline-none transition-shadow duration-300 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-agua focus-visible:ring-offset-2`}
               >
                 <span className="relative block aspect-[16/10] w-full overflow-hidden sm:aspect-[4/3]">
                   {photo && (

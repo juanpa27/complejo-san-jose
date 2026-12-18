@@ -119,11 +119,11 @@
     "footnote": "Te esperamos en Complejo San José"
   },
   "benefits": [
-    "Instalaciones modernas y bien mantenidas",
-    "Amplio estacionamiento gratuito",
-    "Personal profesional y amable",
-    "Ambiente familiar y seguro",
-    "Excelente ubicación en Caaguazú"
+    "Instalaciones modernas y bien mantenidas: Canchas, piscina y áreas comunes en buen estado",
+    "Amplio estacionamiento gratuito: Espacio para todos los autos, sin costo",
+    "Personal profesional y amable: Te atendemos con calidez, en el complejo y por WhatsApp",
+    "Ambiente familiar y seguro: Un lugar para ir con niños, con supervisión en la piscina",
+    "Excelente ubicación en Caaguazú: Fácil de llegar, y te pasamos las indicaciones por WhatsApp"
   ],
   "services": [
     {
@@ -333,10 +333,10 @@
       "subtitle": "Pádel, piscina y pesca en Caaguazú",
       "tagline": "Deportes, piscina y recreación en un solo lugar",
       "ctaPrimary": "Reservar por WhatsApp",
-      "ctaSecondary": "Ver Servicios"
+      "ctaSecondary": "Ver servicios"
     },
     "services": {
-      "badge": "Nuestros Servicios",
+      "badge": "Nuestros servicios",
       "title": "Todo lo que necesitás para",
       "titleHighlight": "disfrutar",
       "subtitle": "Descubrí nuestras instalaciones de primera calidad, diseñadas para brindarte la mejor experiencia deportiva y recreativa"
@@ -361,7 +361,7 @@
       "cta": "Cómo llegar"
     },
     "faq": {
-      "badge": "Preguntas Frecuentes",
+      "badge": "Preguntas frecuentes",
       "title": "¿Tenés alguna",
       "titleHighlight": "duda?",
       "subtitle": "Acá respondemos las preguntas más comunes de nuestros visitantes"
