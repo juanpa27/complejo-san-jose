@@ -75,7 +75,7 @@ export function Hero() {
           style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
         >
           <span className="block">{content.site.name.split(" ")[0]}</span>
-          <span className="bg-gradient-to-r from-yellow-200 via-yellow-300 to-orange-300 bg-clip-text text-transparent">
+          <span className="text-amarillo">
             {hero.title}
           </span>
         </h1>
