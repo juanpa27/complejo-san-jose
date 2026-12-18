@@ -9,8 +9,8 @@ import { Button } from "@/components/ui/button";
 
 const navLinks = [
   { href: "#inicio", label: "Inicio" },
-  { href: "#servicios", label: "Servicios" },
   { href: "#turnos", label: "Reservar cancha" },
+  { href: "#servicios", label: "Servicios" },
   { href: "#beneficios", label: "Beneficios" },
   { href: "#horarios", label: "Horarios" },
   { href: "#ubicacion", label: "Ubicación" },

@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronRight, ChevronDown, Camera } from "lucide-react";
+import { ChevronRight, ChevronDown, Camera, CalendarCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ImageGalleryModal } from "@/components/ui/image-gallery-modal";
-import { getContent, getWhatsAppLink } from "@/lib/content";
+import { getContent, getServiceBySlug, getWhatsAppLink } from "@/lib/content";
 import { isBookable } from "@/lib/booking";
+import { bookingUIConfig } from "@/lib/services-ui";
 import { useBooking } from "@/components/booking/booking-provider";
-import type { Service } from "@/types/content";
+import type { BookingSlug, Service } from "@/types/content";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -146,10 +147,96 @@ function ServiceCard({ service, cardRef, onOpenGallery }: ServiceCardProps) {
   );
 }
 
+type BookableCardProps = {
+  slug: BookingSlug;
+  onOpenGallery: (service: Service) => void;
+};
+
+// Pádel y fútbol: la tarjeta abre el modal de reserva; la foto abre la galería
+function BookableCard({ slug, onOpenGallery }: BookableCardProps) {
+  const { openBooking } = useBooking();
+  const { section, services } = getContent().booking;
+  const service = getServiceBySlug(slug);
+  const { icon: Icon, accent, border } = bookingUIConfig[slug];
+  const photo = services[slug].photo ?? service?.cardImage;
+  const hasGallery = !!service && service.gallery.length > 0;
+  const priceText = service?.priceText ?? "";
+
+  return (
+    <div
+      className={`group isolate flex flex-col overflow-hidden rounded-3xl border-b-4 ${border} bg-sky-950 text-white shadow-lg`}
+    >
+      <button
+        type="button"
+        onClick={() => service && onOpenGallery(service)}
+        disabled={!hasGallery}
+        aria-label={`Ver fotos de ${services[slug].label}`}
+        className="relative block aspect-[16/10] w-full overflow-hidden outline-none enabled:cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset sm:aspect-[4/3]"
+      >
+        {photo && (
+          <Image
+            src={photo}
+            alt=""
+            fill
+            sizes="(max-width: 640px) 100vw, 450px"
+            className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
+          />
+        )}
+        {hasGallery && (
+          <span className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full bg-black/50 px-3 py-1 text-xs font-medium text-white">
+            <Camera className="size-3.5" aria-hidden="true" />
+            Ver fotos
+          </span>
+        )}
+      </button>
+
+      {/* El degradé nace del panel y sube sobre la foto: así no queda línea de unión */}
+      <div className="relative -mt-0.5 flex flex-1 flex-col bg-sky-950 px-6 pt-6 pb-7 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-[calc(100%-1px)] before:h-24 before:bg-linear-to-t before:from-sky-950 before:to-transparent">
+        <div className="flex items-center gap-3">
+          <span className={`flex size-9 shrink-0 items-center justify-center rounded-full ${accent}`}>
+            <Icon className="size-5" aria-hidden="true" />
+          </span>
+          <h3 className="text-xl font-semibold">{services[slug].label}</h3>
+        </div>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {services[slug].highlights.map((highlight) => (
+            <li
+              key={highlight}
+              className="rounded-full bg-white/10 px-3 py-1 text-xs leading-relaxed whitespace-nowrap text-white/80 sm:text-sm"
+            >
+              {highlight}
+            </li>
+          ))}
+        </ul>
+        {priceText && (
+          <p className="mt-4">
+            {priceText.includes("Desde") && <span className="text-sm text-white/70">Desde </span>}
+            <span className="text-xl font-semibold">{priceText.replace("Desde ", "")}</span>
+          </p>
+        )}
+        {/* mt-auto: los botones quedan alineados aunque las etiquetas ocupen distinto */}
+        <div className="mt-auto pt-6">
+          <button
+            type="button"
+            onClick={() => openBooking(slug)}
+            aria-haspopup="dialog"
+            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-sol text-sm font-semibold text-tinta outline-none transition-colors hover:bg-sol-hover focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-sky-950"
+          >
+            <CalendarCheck className="size-5" aria-hidden="true" />
+            {section.cardCta}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Services() {
   const content = getContent();
   const { services: servicesContent } = content.content;
-  const services = content.services;
+  const services = content.services.filter((service) => !isBookable(service.slug));
+  const bookingSection = content.booking.section;
+  const bookingSlugs = Object.keys(content.booking.services) as BookingSlug[];
   const sectionRef = useRef<HTMLElement>(null);
   const cardsRef = useRef<HTMLDivElement[]>([]);
   const [galleryState, setGalleryState] = useState<{
@@ -206,43 +293,65 @@ export function Services() {
     return () => mm.revert();
   }, []);
 
-  return (
-    <section
-      id="servicios"
-      ref={sectionRef}
-      className="relative scroll-mt-20 pt-12 pb-24 bg-linear-to-b from-agua to-agua-oscura overflow-hidden"
-    >
-      <div className="container mx-auto px-4 relative z-10">
-        {/* Section header */}
-        <div className="services-title text-center mb-16">
-          <span className="inline-block px-4 py-1 bg-white/20 rounded-full text-white text-sm font-medium mb-4">
-            {servicesContent.badge}
-          </span>
-          <h2 className="text-4xl md:text-5xl font-semibold text-white mb-4 text-balance">
-            {servicesContent.title}{" "}
-            <span className="text-amarillo">{servicesContent.titleHighlight}</span>
-          </h2>
-          <p className="text-lg text-cyan-100 max-w-2xl mx-auto text-pretty">
-            {servicesContent.subtitle}
-          </p>
-        </div>
+  const openGallery = ({ gallery, title }: Service) =>
+    setGalleryState({ isOpen: true, images: gallery, serviceTitle: title });
 
-        {/* Services grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, index) => (
-            <ServiceCard
-              key={service.slug}
-              service={service}
-              cardRef={(el) => {
-                if (el) cardsRef.current[index] = el;
-              }}
-              onOpenGallery={({ gallery, title }) =>
-                setGalleryState({ isOpen: true, images: gallery, serviceTitle: title })
-              }
-            />
-          ))}
+  return (
+    <div className="relative overflow-hidden bg-linear-to-b from-agua to-agua-oscura">
+      {/* Reservar cancha: pádel y fútbol */}
+      <section id="turnos" className="relative scroll-mt-20 pt-12 pb-20">
+        <div className="container mx-auto px-4">
+          <div className="mb-12 text-center">
+            <span className="mb-4 inline-block rounded-full bg-white/20 px-4 py-1 text-sm font-medium text-white">
+              {bookingSection.badge}
+            </span>
+            <h2 className="mb-4 text-4xl font-semibold text-white text-balance md:text-5xl">
+              {bookingSection.title}{" "}
+              <span className="text-amarillo">{bookingSection.titleHighlight}</span>
+            </h2>
+            <p className="mx-auto max-w-2xl text-lg text-cyan-100 text-pretty">
+              {bookingSection.subtitle}
+            </p>
+          </div>
+          <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2">
+            {bookingSlugs.map((slug) => (
+              <BookableCard key={slug} slug={slug} onOpenGallery={openGallery} />
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section id="servicios" ref={sectionRef} className="relative scroll-mt-20 pt-4 pb-24">
+        <div className="container mx-auto px-4">
+          {/* Section header */}
+          <div className="services-title text-center mb-12">
+            <span className="inline-block px-4 py-1 bg-white/20 rounded-full text-white text-sm font-medium mb-4">
+              {servicesContent.badge}
+            </span>
+            <h2 className="text-4xl md:text-5xl font-semibold text-white mb-4 text-balance">
+              {servicesContent.title}{" "}
+              <span className="text-amarillo">{servicesContent.titleHighlight}</span>
+            </h2>
+            <p className="text-lg text-cyan-100 max-w-2xl mx-auto text-pretty">
+              {servicesContent.subtitle}
+            </p>
+          </div>
+
+          {/* Services grid */}
+          <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+            {services.map((service, index) => (
+              <ServiceCard
+                key={service.slug}
+                service={service}
+                cardRef={(el) => {
+                  if (el) cardsRef.current[index] = el;
+                }}
+                onOpenGallery={openGallery}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Modal de galería */}
       <ImageGalleryModal
@@ -251,6 +360,6 @@ export function Services() {
         onClose={() => setGalleryState({ ...galleryState, isOpen: false })}
         serviceTitle={galleryState.serviceTitle}
       />
-    </section>
+    </div>
   );
 }

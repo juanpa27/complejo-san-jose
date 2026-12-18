@@ -6,8 +6,8 @@ import { Home, LayoutGrid, CalendarCheck, Clock, MapPin } from "lucide-react";
 
 const navItems = [
   { href: "#inicio", label: "Inicio", icon: Home },
-  { href: "#servicios", label: "Servicios", icon: LayoutGrid },
   { href: "#turnos", label: "Reservar", icon: CalendarCheck },
+  { href: "#servicios", label: "Servicios", icon: LayoutGrid },
   { href: "#horarios", label: "Horarios", icon: Clock },
   { href: "#ubicacion", label: "Ubicación", icon: MapPin },
 ];
@@ -20,7 +20,7 @@ export function MobileNav() {
   useEffect(() => {
     const handleScroll = () => {
       // Mostrar después de pasar el hero (cuando servicios está visible)
-      const serviciosElement = document.getElementById("servicios");
+      const serviciosElement = document.getElementById("turnos");
       if (serviciosElement) {
         const rect = serviciosElement.getBoundingClientRect();
         // Aparece cuando servicios está a punto de entrar en viewport
@@ -35,7 +35,6 @@ export function MobileNav() {
           const rect = element.getBoundingClientRect();
           if (rect.top <= 150 && rect.bottom >= 150) {
             setActiveSection(section);
-            break;
           }
         }
       }
