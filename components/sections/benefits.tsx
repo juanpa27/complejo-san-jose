@@ -48,20 +48,16 @@ export function Benefits() {
   }, []);
 
   return (
-    <section id="beneficios" ref={sectionRef} className="relative scroll-mt-20 py-24 bg-white overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-cyan-50 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-orange-50 rounded-full translate-x-1/2 translate-y-1/2 blur-3xl" />
-
+    <section id="beneficios" ref={sectionRef} className="relative scroll-mt-20 py-24 bg-arena overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         {/* Section header */}
         <div className="text-center mb-16">
-          <span className="inline-block px-4 py-1 bg-cyan-100 rounded-full text-cyan-700 text-sm font-medium mb-4">
+          <span className="inline-block px-4 py-1 bg-agua/10 rounded-full text-agua-oscura text-sm font-medium mb-4">
             {benefitsContent.badge}
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 text-balance">
+          <h2 className="text-4xl md:text-5xl font-semibold text-tinta mb-4 text-balance">
             {benefitsContent.title}{" "}
-            <span className="text-green-600">{benefitsContent.titleHighlight}</span>
+            <span className="text-agua">{benefitsContent.titleHighlight}</span>
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto text-pretty">
             {benefitsContent.subtitle}
@@ -80,22 +76,19 @@ export function Benefits() {
                 }}
                 className="group relative"
               >
-                <div className="relative bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500">
+                <div className="relative bg-white p-8 rounded-2xl border border-black/5 hover:shadow-md transition-shadow duration-300">
                   {/* Icon */}
                   <div className="relative mb-6">
-                    <div className="w-14 h-14 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-xl flex items-center justify-center shadow-lg shadow-cyan-500/30 transition-transform duration-300">
+                    <div className="w-14 h-14 bg-agua rounded-xl flex items-center justify-center">
                       <Icon className="w-7 h-7 text-white" />
                     </div>
                   </div>
 
                   {/* Content */}
-                  <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-cyan-600 transition-colors">
+                  <h3 className="text-xl font-semibold text-tinta mb-2 group-hover:text-agua transition-colors">
                     {benefit.split(":")[0]}
                   </h3>
                   <p className="text-gray-600">{benefit.split(":")[1] || benefit}</p>
-
-                  {/* Decorative corner */}
-                  <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-cyan-500/5 to-transparent rounded-bl-[4rem] rounded-tr-2xl" />
                 </div>
               </div>
             );

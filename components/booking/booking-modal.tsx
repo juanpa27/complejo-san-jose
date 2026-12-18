@@ -13,7 +13,7 @@ import {
   type BookingDay,
   type Slot,
 } from "@/lib/booking";
-import { bookingUIConfig, servicesUIConfig } from "@/lib/services-ui";
+import { bookingUIConfig } from "@/lib/services-ui";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import type { BookingSlug } from "@/types/content";
 
@@ -35,7 +35,7 @@ export function BookingModal({
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[90] bg-cyan-950/60" />
+        <Dialog.Overlay className="fixed inset-0 z-[90] bg-agua-oscura/60" />
         {/* Móvil: hoja desde abajo. Escritorio: centrado */}
         <Dialog.Content
           className="fixed inset-x-0 bottom-0 z-[90] outline-none md:inset-0 md:m-auto md:h-fit md:max-w-md"
@@ -53,13 +53,13 @@ export function BookingModal({
 }
 
 const optionClass =
-  "min-h-11 rounded-2xl border-2 px-3 py-2 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-offset-2";
+  "min-h-11 rounded-2xl border-2 px-3 py-2 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-agua focus-visible:ring-offset-2";
 const stateClass = (selected: boolean) =>
   selected
-    ? "border-cyan-600 bg-cyan-50 text-cyan-900"
-    : "border-gray-200 bg-white text-gray-800 hover:border-cyan-400 hover:bg-cyan-50/60";
+    ? "border-agua bg-agua/10 text-agua-oscura"
+    : "border-gray-200 bg-white text-gray-800 hover:border-cyan-400 hover:bg-agua/10";
 const iconButtonClass =
-  "flex size-11 shrink-0 items-center justify-center rounded-full text-gray-700 transition-colors outline-none hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-cyan-600";
+  "flex size-11 shrink-0 items-center justify-center rounded-full text-gray-700 transition-colors outline-none hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-agua";
 
 function BookingFlow({ initialService }: { initialService: BookingSlug | null }) {
   const { services, texts } = getContent().booking;
@@ -164,7 +164,7 @@ function BookingFlow({ initialService }: { initialService: BookingSlug | null })
   return (
     <div
       ref={panelRef}
-      className="flex max-h-[90dvh] flex-col overflow-hidden rounded-t-3xl bg-white text-gray-900 shadow-2xl md:rounded-3xl"
+      className="flex max-h-[90dvh] flex-col overflow-hidden rounded-t-3xl bg-white text-tinta shadow-2xl md:rounded-3xl"
     >
       <div className="flex items-center gap-2 border-b border-gray-100 px-3 py-2">
         {index > 0 ? (
@@ -180,7 +180,7 @@ function BookingFlow({ initialService }: { initialService: BookingSlug | null })
           <span className="size-11 shrink-0" />
         )}
         <div className="flex-1 text-center">
-          <Dialog.Title className="text-base font-bold">
+          <Dialog.Title className="text-base font-semibold">
             {texts.title}
             {service && ` · ${services[service].label}`}
           </Dialog.Title>
@@ -197,7 +197,7 @@ function BookingFlow({ initialService }: { initialService: BookingSlug | null })
 
       <div className="h-1 bg-gray-100" aria-hidden="true">
         <div
-          className="h-full bg-cyan-600 motion-safe:transition-[width] motion-safe:duration-300"
+          className="h-full bg-agua motion-safe:transition-[width] motion-safe:duration-300"
           style={{ width: `${((index + 1) / steps.length) * 100}%` }}
         />
       </div>
@@ -206,15 +206,14 @@ function BookingFlow({ initialService }: { initialService: BookingSlug | null })
         ref={bodyRef}
         className="overflow-y-auto px-5 pt-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
       >
-        <h3 ref={headingRef} tabIndex={-1} className="mb-4 text-xl font-bold outline-none">
+        <h3 ref={headingRef} tabIndex={-1} className="mb-4 text-xl font-semibold outline-none">
           {titles[step]}
         </h3>
 
         {step === "service" && (
           <div className="grid grid-cols-2 gap-3">
             {(Object.keys(services) as BookingSlug[]).map((slug) => {
-              const { gradient } = servicesUIConfig[slug];
-              const Icon = bookingUIConfig[slug].icon;
+              const { icon: Icon, accent } = bookingUIConfig[slug];
               return (
                 <button
                   key={slug}
@@ -224,7 +223,7 @@ function BookingFlow({ initialService }: { initialService: BookingSlug | null })
                   className={`${optionClass} flex flex-col items-center gap-3 py-5 ${stateClass(service === slug)}`}
                 >
                   <span
-                    className={`flex size-14 items-center justify-center rounded-2xl bg-linear-to-br ${gradient} text-white`}
+                    className={`flex size-14 items-center justify-center rounded-2xl ${accent} text-white`}
                   >
                     <Icon className="size-8" aria-hidden="true" />
                   </span>
@@ -323,7 +322,7 @@ function BookingFlow({ initialService }: { initialService: BookingSlug | null })
               >
                 <Minus className="size-5" />
               </button>
-              <output aria-live="polite" className="min-w-16 text-center text-5xl font-bold">
+              <output aria-live="polite" className="min-w-16 text-center text-5xl font-semibold">
                 {players}
               </output>
               <button
@@ -339,7 +338,7 @@ function BookingFlow({ initialService }: { initialService: BookingSlug | null })
             <button
               type="button"
               onClick={() => goTo("summary")}
-              className="min-h-12 w-full rounded-full bg-cyan-700 font-semibold text-white transition-colors outline-none hover:bg-cyan-800 focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-offset-2"
+              className="min-h-12 w-full rounded-full bg-sol font-semibold text-tinta transition-colors outline-none hover:bg-sol-hover focus-visible:ring-2 focus-visible:ring-agua focus-visible:ring-offset-2"
             >
               {texts.next}
             </button>
@@ -366,7 +365,7 @@ function BookingFlow({ initialService }: { initialService: BookingSlug | null })
               href={getBookingLink(service, { court, day, slot, players })}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-orange-500 to-yellow-500 text-sm font-semibold text-gray-950 shadow-lg shadow-orange-500/30 outline-none transition-colors hover:from-orange-400 hover:to-yellow-400 focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-offset-2"
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-sol text-sm font-semibold text-tinta outline-none transition-colors hover:bg-sol-hover focus-visible:ring-2 focus-visible:ring-agua focus-visible:ring-offset-2"
             >
               <WhatsAppIcon className="size-5" />
               {texts.send}

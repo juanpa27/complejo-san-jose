@@ -15,11 +15,11 @@ export function Turnos() {
     <section id="turnos" className="scroll-mt-20 bg-white py-20">
       <div className="container mx-auto px-4">
         <div className="mb-10 text-center">
-          <span className="mb-4 inline-block rounded-full bg-cyan-100 px-4 py-1 text-sm font-medium text-cyan-800">
+          <span className="mb-4 inline-block rounded-full bg-agua/10 px-4 py-1 text-sm font-medium text-agua-oscura">
             {section.badge}
           </span>
-          <h2 className="mb-4 text-4xl font-bold text-balance text-gray-900 md:text-5xl">
-            {section.title} <span className="text-cyan-600">{section.titleHighlight}</span>
+          <h2 className="mb-4 text-4xl font-semibold text-balance text-tinta md:text-5xl">
+            {section.title} <span className="text-agua">{section.titleHighlight}</span>
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-pretty text-gray-700">{section.subtitle}</p>
         </div>
@@ -36,7 +36,7 @@ export function Turnos() {
                 aria-haspopup="dialog"
                 aria-label={`${section.cardCta}: ${services[slug].label}`}
                 aria-describedby={`turno-${slug}`}
-                className={`group isolate flex flex-col overflow-hidden rounded-3xl border-b-4 ${border} bg-sky-950 text-left text-white shadow-xl outline-none transition-shadow duration-300 hover:shadow-2xl focus-visible:ring-2 focus-visible:ring-cyan-700 focus-visible:ring-offset-2`}
+                className={`group isolate flex flex-col overflow-hidden rounded-3xl border-b-4 ${border} bg-sky-950 text-left text-white shadow-xl outline-none transition-shadow duration-300 hover:shadow-2xl focus-visible:ring-2 focus-visible:ring-agua focus-visible:ring-offset-2`}
               >
                 <span className="relative block aspect-[16/10] w-full overflow-hidden sm:aspect-[4/3]">
                   {photo && (
@@ -58,7 +58,7 @@ export function Turnos() {
                     >
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
-                    <span className="text-xl font-bold">{services[slug].label}</span>
+                    <span className="text-xl font-semibold">{services[slug].label}</span>
                   </span>
                   <span id={`turno-${slug}`} className="mt-3 flex flex-wrap gap-2">
                     {services[slug].highlights.map((highlight) => (
@@ -72,7 +72,7 @@ export function Turnos() {
                   </span>
                   {/* mt-auto: los botones quedan alineados aunque las etiquetas ocupen distinto */}
                   <span className="mt-auto block pt-6">
-                    <span className="flex h-12 items-center justify-center gap-2 rounded-full bg-linear-to-r from-orange-500 to-yellow-500 text-sm font-semibold text-gray-950 shadow-lg shadow-orange-500/30 transition-colors group-hover:from-orange-400 group-hover:to-yellow-400">
+                    <span className="flex h-12 items-center justify-center gap-2 rounded-full bg-sol text-sm font-semibold text-tinta transition-colors group-hover:bg-sol-hover">
                       <CalendarCheck className="size-5" aria-hidden="true" />
                       {section.cardCta}
                     </span>

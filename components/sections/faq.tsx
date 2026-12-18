@@ -46,21 +46,17 @@ export function FAQ() {
     <section
       id="faq"
       ref={sectionRef}
-      className="relative scroll-mt-20 py-24 bg-gradient-to-b from-gray-50 to-white overflow-hidden"
+      className="relative scroll-mt-20 py-24 bg-gradient-to-b from-arena to-white overflow-hidden"
     >
-      {/* Decorative elements */}
-      <div className="absolute top-1/4 left-0 w-64 h-64 bg-cyan-100 rounded-full -translate-x-1/2 blur-3xl opacity-50" />
-      <div className="absolute bottom-1/4 right-0 w-64 h-64 bg-orange-100 rounded-full translate-x-1/2 blur-3xl opacity-50" />
-
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-3xl mx-auto">
           {/* Section header */}
           <div className="text-center mb-12">
-            <span className="inline-block px-4 py-1 bg-cyan-100 rounded-full text-cyan-700 text-sm font-medium mb-4">
+            <span className="inline-block px-4 py-1 bg-agua/10 rounded-full text-agua-oscura text-sm font-medium mb-4">
               {faqContent.badge}
             </span>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 text-balance">
-              {faqContent.title} <span className="text-cyan-600">{faqContent.titleHighlight}</span>
+            <h2 className="text-4xl md:text-5xl font-semibold text-tinta mb-4 text-balance">
+              {faqContent.title} <span className="text-agua">{faqContent.titleHighlight}</span>
             </h2>
             <p className="text-lg text-gray-600 text-pretty">{faqContent.subtitle}</p>
           </div>
@@ -76,10 +72,10 @@ export function FAQ() {
               <Accordion.Item
                 key={faq.question}
                 value={`faq-${index}`}
-                className="faq-item group rounded-xl bg-white shadow-sm transition-colors data-[state=closed]:hover:bg-gray-50 data-[state=open]:bg-cyan-700 data-[state=open]:text-white data-[state=open]:shadow-lg"
+                className="faq-item group rounded-xl bg-white shadow-sm transition-colors data-[state=closed]:hover:bg-gray-50 data-[state=open]:bg-agua data-[state=open]:text-white data-[state=open]:shadow-lg"
               >
                 <Accordion.Header>
-                  <Accordion.Trigger className="flex w-full items-center justify-between gap-4 rounded-xl p-6 text-left text-lg font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700">
+                  <Accordion.Trigger className="flex w-full items-center justify-between gap-4 rounded-xl p-6 text-left text-lg font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-agua">
                     {faq.question}
                     <ChevronDown
                       aria-hidden="true"
@@ -96,15 +92,15 @@ export function FAQ() {
           </Accordion.Root>
 
           {/* CTA */}
-          <div className="text-center bg-gradient-to-br from-cyan-50 to-orange-50 p-8 rounded-2xl">
-            <MessageCircle className="w-12 h-12 text-cyan-500 mx-auto mb-4" />
-            <h3 className="text-xl font-bold text-gray-900 mb-2">
+          <div className="text-center bg-agua/10 p-8 rounded-2xl">
+            <MessageCircle className="w-12 h-12 text-agua mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-tinta mb-2">
               ¿No encontraste lo que buscabas?
             </h3>
-            <p className="text-gray-600 mb-6">Escríbenos por WhatsApp y con gusto te ayudamos</p>
+            <p className="text-gray-600 mb-6">Escribinos por WhatsApp y con gusto te ayudamos</p>
             <Button
               asChild
-              className="bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white font-semibold shadow-lg shadow-orange-500/30"
+              className="bg-sol hover:bg-sol-hover text-tinta font-semibold"
             >
               <a
                 href={getWhatsAppLink(content.whatsappMessages.consulta)}

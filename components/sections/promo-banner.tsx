@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getContent, getWhatsAppLink } from "@/lib/content";
 import gsap from "gsap";
@@ -42,28 +42,27 @@ export function PromoBanner() {
   return (
     <section ref={bannerRef} className="relative py-16 overflow-hidden">
       {/* Fondo: tonos oscuros para que el texto blanco se lea */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-700 via-cyan-700 to-blue-800" />
+      <div className="absolute inset-0 bg-agua-oscura" />
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="promo-content max-w-5xl mx-auto text-center">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-white text-sm font-medium mb-6">
-            <Sparkles className="w-4 h-4" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/15 rounded-full text-white text-sm font-medium mb-6">
             {poolPrices.badge}
           </div>
 
           {/* Title */}
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-8 text-balance drop-shadow-lg">
+          <h2 className="text-3xl md:text-5xl font-semibold text-white mb-8 text-balance">
             {poolPrices.title}
           </h2>
 
           {/* Price Cards */}
           <div className="grid md:grid-cols-2 gap-6 mb-8 max-w-3xl mx-auto">
-            {poolPrices.tiers.map((tier, tierIndex) => (
-              <div key={tier.label} className="bg-white/95 backdrop-blur rounded-2xl p-6 shadow-xl">
+            {poolPrices.tiers.map((tier) => (
+              <div key={tier.label} className="bg-white rounded-2xl p-6 shadow-lg">
                 <div
-                  className={`inline-block font-bold text-sm px-4 py-1 rounded-full mb-4 ${
-                    tierIndex === 0 ? "bg-yellow-400 text-yellow-900" : "bg-blue-500 text-white"
+                  className={`inline-block font-semibold text-sm px-4 py-1 rounded-full mb-4 ${
+                    "bg-agua/10 text-agua-oscura"
                   }`}
                 >
                   {tier.label}
@@ -75,7 +74,7 @@ export function PromoBanner() {
                       className="border-b border-gray-200 pb-3 last:border-0 last:pb-0"
                     >
                       <p className="text-gray-700 font-medium mb-1">{item.label}</p>
-                      <p className="text-3xl font-extrabold text-blue-600">{item.price}</p>
+                      <p className="text-3xl font-semibold text-agua">{item.price}</p>
                     </div>
                   ))}
                 </div>
@@ -88,7 +87,7 @@ export function PromoBanner() {
             <Button
               asChild
               size="lg"
-              className="bg-white text-blue-600 hover:bg-gray-100 font-bold text-lg px-8 py-6 rounded-full shadow-xl hover:shadow-2xl transition-shadow"
+              className="bg-sol hover:bg-sol-hover text-tinta font-semibold text-lg px-8 py-6 rounded-full shadow-lg transition-colors"
             >
               <a
                 href={getWhatsAppLink(content.whatsappMessages.piscina)}

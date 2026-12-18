@@ -97,8 +97,8 @@
     }
   },
   "poolPrices": {
-    "badge": "Precios Entrada Piscina",
-    "title": "¡Disfrutá del Verano!",
+    "badge": "Precios de entrada a la piscina",
+    "title": "Disfrutá del verano",
     "tiers": [
       {
         "label": "Entre semana",
@@ -115,8 +115,8 @@
         ]
       }
     ],
-    "cta": "Reservar Ahora",
-    "footnote": "¡Te esperamos en Complejo San José!"
+    "cta": "Reservá ahora",
+    "footnote": "Te esperamos en Complejo San José"
   },
   "benefits": [
     "Instalaciones modernas y bien mantenidas",
@@ -273,18 +273,18 @@
   ],
   "promos": [
     {
-      "id": "promo-verano-2026",
-      "title": "Promo Verano 2026",
-      "description": "Reserva 3 horas de cancha y obtén 1 hora gratis",
+      "id": "promo-verano-2027",
+      "title": "Promo Verano 2027",
+      "description": "Reservá 3 horas de cancha y llevate 1 hora gratis",
       "discount": "25% OFF",
-      "validUntil": "2026-03-31",
+      "validUntil": "2027-03-31",
       "terms": ["Válido de lunes a viernes", "No acumulable con otras promociones"]
     }
   ],
   "faq": [
     {
       "question": "¿Cómo puedo hacer una reserva?",
-      "answer": "Puedes reservar por WhatsApp al 0987 157 138 o directamente en nuestras instalaciones.",
+      "answer": "Podés reservar por WhatsApp al 0987 157 138 o directamente en nuestras instalaciones.",
       "category": "reservas"
     },
     {
@@ -305,7 +305,7 @@
   ],
   "seo": {
     "title": "Complejo San José Caaguazú | Pádel, Piscina, Fútbol, Pesque y Pague",
-    "description": "Complejo deportivo y recreativo en Caaguazú. Canchas de pádel indoor, piscina, fútbol, vóley, pesque y pague, quinchos. ¡Reserva ahora por WhatsApp!",
+    "description": "Complejo deportivo y recreativo en Caaguazú. Canchas de pádel indoor, piscina, fútbol, vóley, pesque y pague, quinchos. Reservá ahora por WhatsApp",
     "keywords": [
       "complejo deportivo caaguazú",
       "complejo deportivo paraguay",
@@ -337,9 +337,9 @@
     },
     "services": {
       "badge": "Nuestros Servicios",
-      "title": "Todo lo que necesitas para",
+      "title": "Todo lo que necesitás para",
       "titleHighlight": "disfrutar",
-      "subtitle": "Descubre nuestras instalaciones de primera calidad, diseñadas para brindarte la mejor experiencia deportiva y recreativa"
+      "subtitle": "Descubrí nuestras instalaciones de primera calidad, diseñadas para brindarte la mejor experiencia deportiva y recreativa"
     },
     "benefits": {
       "badge": "Por qué elegirnos",
@@ -364,7 +364,7 @@
       "badge": "Preguntas Frecuentes",
       "title": "¿Tenés alguna",
       "titleHighlight": "duda?",
-      "subtitle": "Aquí respondemos las preguntas más comunes de nuestros visitantes"
+      "subtitle": "Acá respondemos las preguntas más comunes de nuestros visitantes"
     }
   }
 }

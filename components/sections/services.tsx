@@ -6,7 +6,6 @@ import { ChevronRight, ChevronDown, Camera } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ImageGalleryModal } from "@/components/ui/image-gallery-modal";
 import { getContent, getWhatsAppLink } from "@/lib/content";
-import { servicesUIConfig } from "@/lib/services-ui";
 import { isBookable } from "@/lib/booking";
 import { useBooking } from "@/components/booking/booking-provider";
 import type { Service } from "@/types/content";
@@ -22,7 +21,6 @@ type ServiceCardProps = {
 };
 
 function ServiceCard({ service, cardRef, onOpenGallery }: ServiceCardProps) {
-  const uiConfig = servicesUIConfig[service.slug] || servicesUIConfig.piscina; // Fallback
   const [isExpanded, setIsExpanded] = useState(false);
   const hasGallery = service.gallery.length > 0;
   const { openBooking } = useBooking();
@@ -33,12 +31,12 @@ function ServiceCard({ service, cardRef, onOpenGallery }: ServiceCardProps) {
     <div
       ref={cardRef}
       className={`group relative bg-white rounded-3xl overflow-hidden shadow-xl transition-[box-shadow,translate] duration-300 hover:shadow-2xl hover:-translate-y-1 ${
-        service.featured ? "ring-2 ring-yellow-400 ring-offset-2 ring-offset-cyan-600" : ""
+        service.featured ? "ring-2 ring-amarillo ring-offset-2 ring-offset-cyan-600" : ""
       }`}
     >
       {/* Badge "Más elegido" */}
       {service.featured && (
-        <div className="absolute top-3 left-3 z-30 bg-yellow-400 text-gray-900 text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+        <div className="absolute top-3 left-3 z-30 bg-amarillo text-tinta text-xs font-semibold px-3 py-1 rounded-full shadow-lg">
           Más elegido
         </div>
       )}
@@ -70,7 +68,7 @@ function ServiceCard({ service, cardRef, onOpenGallery }: ServiceCardProps) {
 
       {/* Card content */}
       <div className="p-6">
-        <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-cyan-600 transition-colors">
+        <h3 className="text-xl font-semibold text-tinta mb-2 group-hover:text-agua transition-colors">
           {service.title}
         </h3>
         <p className="text-gray-700 text-sm mb-4">{service.description}</p>
@@ -79,14 +77,14 @@ function ServiceCard({ service, cardRef, onOpenGallery }: ServiceCardProps) {
         <ul className="space-y-2 mb-4">
           {service.bullets.slice(0, isExpanded ? service.bullets.length : 2).map((bullet, i) => (
             <li key={i} className="flex items-center gap-2 text-sm text-gray-700">
-              <ChevronRight className="w-4 h-4 text-cyan-500 shrink-0" />
+              <ChevronRight className="w-4 h-4 text-agua shrink-0" />
               {bullet}
             </li>
           ))}
           {/* Desktop: mostrar todos */}
           {service.bullets.slice(2, isExpanded ? 2 : 3).map((bullet, i) => (
             <li key={i + 2} className="hidden md:flex items-center gap-2 text-sm text-gray-700">
-              <ChevronRight className="w-4 h-4 text-cyan-500 shrink-0" />
+              <ChevronRight className="w-4 h-4 text-agua shrink-0" />
               {bullet}
             </li>
           ))}
@@ -96,7 +94,7 @@ function ServiceCard({ service, cardRef, onOpenGallery }: ServiceCardProps) {
         {service.bullets.length > 2 && !isExpanded && (
           <button
             onClick={() => setIsExpanded(true)}
-            className="md:hidden text-sm text-cyan-600 font-medium flex items-center gap-1 mb-4 hover:text-cyan-700"
+            className="md:hidden text-sm text-agua font-medium flex items-center gap-1 mb-4 hover:text-agua"
             aria-label={`Ver más detalles de ${service.title}`}
           >
             Ver más <ChevronDown className="w-4 h-4" />
@@ -108,19 +106,19 @@ function ServiceCard({ service, cardRef, onOpenGallery }: ServiceCardProps) {
           {service.priceText.includes("Desde") ? (
             <div>
               <span className="text-sm text-gray-600 font-medium">Desde </span>
-              <span className="text-2xl font-bold text-cyan-600">
+              <span className="text-2xl font-semibold text-agua">
                 {service.priceText.replace("Desde ", "")}
               </span>
             </div>
           ) : (
-            <div className="text-xl font-bold text-cyan-600">{service.priceText}</div>
+            <div className="text-xl font-semibold text-agua">{service.priceText}</div>
           )}
         </div>
 
         {/* CTA Button con texto diferente en mobile */}
         <Button
           asChild
-          className={`w-full rounded-full bg-linear-to-r ${uiConfig.gradient} hover:opacity-90 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300`}
+          className={`w-full rounded-full bg-sol hover:bg-sol-hover text-tinta font-semibold transition-colors duration-300`}
         >
           {/* Fútbol y pádel abren el modal; el enlace a WhatsApp queda de respaldo sin JavaScript */}
           <a
@@ -212,27 +210,17 @@ export function Services() {
     <section
       id="servicios"
       ref={sectionRef}
-      className="relative scroll-mt-20 pt-12 pb-24 bg-linear-to-b from-cyan-600 to-cyan-700 overflow-hidden"
+      className="relative scroll-mt-20 pt-12 pb-24 bg-linear-to-b from-agua to-agua-oscura overflow-hidden"
     >
-      {/* Background pattern */}
-      <div className="absolute inset-0 opacity-10 mask-[linear-gradient(to_bottom,transparent,black_20rem)]">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fillRule='evenodd'%3E%3Cg fill='%23ffffff' fillOpacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }}
-        />
-      </div>
-
       <div className="container mx-auto px-4 relative z-10">
         {/* Section header */}
         <div className="services-title text-center mb-16">
           <span className="inline-block px-4 py-1 bg-white/20 rounded-full text-white text-sm font-medium mb-4">
             {servicesContent.badge}
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 text-balance">
+          <h2 className="text-4xl md:text-5xl font-semibold text-white mb-4 text-balance">
             {servicesContent.title}{" "}
-            <span className="text-yellow-300">{servicesContent.titleHighlight}</span>
+            <span className="text-amarillo">{servicesContent.titleHighlight}</span>
           </h2>
           <p className="text-lg text-cyan-100 max-w-2xl mx-auto text-pretty">
             {servicesContent.subtitle}

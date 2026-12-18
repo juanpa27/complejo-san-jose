@@ -85,6 +85,17 @@
 }
 
 @theme inline {
+  /* Paleta del logo: sol (acción), agua (estructura), arena (fondos), pasto (apoyo), tinta (texto) */
+  --color-sol: #f6a12b;
+  --color-sol-hover: #ffb63f;
+  --color-sol-oscuro: #a15c00;
+  --color-amarillo: #ffe000;
+  --color-agua: #0b7a99;
+  --color-agua-oscura: #0a5f78;
+  --color-arena: #fff6dc;
+  --color-pasto: #94c021;
+  --color-pasto-oscuro: #4d7c0f;
+  --color-tinta: #1e1c17;
   --font-sans: "Poppins", "Poppins Fallback", sans-serif;
   --font-mono: "Geist Mono", "Geist Mono Fallback";
   --font-heading: "Montserrat", "Montserrat Fallback", sans-serif;

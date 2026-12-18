@@ -93,7 +93,7 @@ export function Hero() {
           <Button
             asChild
             size="lg"
-            className="bg-gradient-to-r from-orange-400 to-yellow-400 hover:from-orange-300 hover:to-yellow-300 text-gray-900 hover:text-gray-900 font-bold text-lg px-8 py-6 shadow-xl shadow-orange-500/40 hover:shadow-orange-500/60 transition-all duration-300 hover:scale-105 rounded-full"
+            className="bg-sol hover:bg-sol-hover text-tinta hover:text-tinta font-semibold text-lg px-8 py-6 shadow-xl transition-[background-color,scale] duration-300 hover:scale-105 rounded-full"
           >
             <a
               href={getWhatsAppLink(content.whatsappMessages.reserva)}
@@ -123,7 +123,7 @@ export function Hero() {
         aria-hidden="true"
         viewBox="0 0 1440 80"
         preserveAspectRatio="none"
-        className="absolute -bottom-px left-0 w-full h-10 md:h-20 fill-cyan-600"
+        className="absolute -bottom-px left-0 w-full h-10 md:h-20 fill-agua"
       >
         <path d="M0,48 C240,80 480,80 720,52 C960,24 1200,0 1440,24 L1440,80 L0,80 Z" />
       </svg>

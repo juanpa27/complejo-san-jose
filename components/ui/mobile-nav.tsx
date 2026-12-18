@@ -60,7 +60,7 @@ export function MobileNav() {
       }`}
     >
       {/* Cápsula: los 5 lugares de la página. WhatsApp va aparte porque es una acción */}
-      <div className="glass glass-strength-20 glass-blur-3 glass-saturation-180 flex-1 rounded-full bg-cyan-950/45 p-1 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_24px_rgba(8,51,68,0.3)]">
+      <div className="glass glass-strength-20 glass-blur-3 glass-saturation-180 flex-1 rounded-full bg-agua-oscura/45 p-1 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_24px_rgba(8,51,68,0.3)]">
         <div className="relative grid grid-cols-5">
           {/* Gota: se desliza bajo la sección actual (5 columnas iguales) */}
           <span
@@ -97,7 +97,7 @@ export function MobileNav() {
         href={getWhatsAppLink(content.whatsappMessages.reserva)}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex size-13 shrink-0 items-center justify-center rounded-full bg-green-600 text-white shadow-lg shadow-green-900/30 transition-colors active:bg-green-700"
+        className="flex size-13 shrink-0 items-center justify-center rounded-full bg-green-700 text-white shadow-lg transition-colors active:bg-green-800"
         aria-label="Chat por WhatsApp"
       >
         <svg className="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">

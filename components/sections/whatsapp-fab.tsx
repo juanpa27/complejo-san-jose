@@ -29,7 +29,7 @@ export function WhatsAppFAB() {
         href={getWhatsAppLink(content.whatsappMessages.reserva)}
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex items-center justify-center w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-full shadow-xl shadow-green-500/40 hover:shadow-green-500/60 transition-all hover:scale-110"
+        className="group flex items-center justify-center w-16 h-16 bg-green-700 hover:bg-green-800 rounded-full shadow-lg transition-[background-color,scale] hover:scale-105"
         aria-label="Contactar por WhatsApp"
       >
         {/* Icon */}
